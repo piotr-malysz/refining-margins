@@ -1,6 +1,8 @@
 # ORLEN refining margin nowcast
 
-## Accuracy, quarterly (USD/bbl; DM t > 0: nowcast more accurate)
+Prices to 2026-12-01. All margins and cracks in USD/bbl.
+
+## Accuracy, quarterly (DM t > 0: the nowcast is more accurate than the last published value)
 
 | Cracks | Period | n | RMSE nowcast | RMSE last published | ratio | DM t | direction right |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11,7 +13,7 @@
 | NYH | 2022-2025 | 16 | 2.69 | 7.02 | 0.38 | 1.62 | 75.0% |
 | NYH | 2014-2025 | 48 | 1.87 | 4.28 | 0.44 | 1.52 | 72.9% |
 
-## Accuracy, monthly (USD/bbl; DM t > 0: nowcast more accurate)
+## Accuracy, monthly (DM t > 0: the nowcast is more accurate than the last published value)
 
 | Cracks | Period | n | RMSE nowcast | RMSE last published | ratio | DM t | direction right |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -21,6 +23,19 @@
 | NYH | 2014-2021 | 96 | 1.05 | 1.61 | 0.65 | 3.55 | 77.2% |
 | NYH | 2022-2025 | 48 | 3.88 | 5.51 | 0.70 | 2.43 | 77.1% |
 | NYH | 2014-2025 | 144 | 2.40 | 3.44 | 0.70 | 2.52 | 77.1% |
+
+## CEE refining indicator, 2026 (betas from the 2008-2025 model margin)
+
+| Cracks | Quarter | Previous quarter | Nowcast | Published |
+|---|---:|---:|---:|---:|
+| USGC | 2026Q2 | 12.90 | 22.72 | 14.50 |
+| USGC | 2026Q3 | 14.50 | 32.75 | 35.90 |
+| USGC | 2026Q4 | 35.90 | 21.91 |  |
+| NYH | 2026Q2 | 12.90 | 21.19 | 14.50 |
+| NYH | 2026Q3 | 14.50 | 25.72 | 35.90 |
+| NYH | 2026Q4 | 35.90 | 20.25 |  |
+
+The last quarter averages the 44 trading days so far.
 
 ## Mean residual of one static level regression, by year (formula changes show as jumps)
 
@@ -45,20 +60,7 @@
 | 2024 | 3.25 |
 | 2025 | 2.09 |
 
-## CEE refining indicator, 2026 (betas from the 2008-2025 model margin)
-
-| Cracks | Quarter | Previous quarter | Nowcast | Published |
-|---|---:|---:|---:|---:|
-| USGC | 2026Q2 | 12.90 | 22.72 | 14.50 |
-| USGC | 2026Q3 | 14.50 | 32.75 | 35.90 |
-| USGC | 2026Q4 | 35.90 | 21.91 |  |
-| NYH | 2026Q2 | 12.90 | 21.19 | 14.50 |
-| NYH | 2026Q3 | 14.50 | 25.72 | 35.90 |
-| NYH | 2026Q4 | 35.90 | 20.25 |  |
-
-Prices run to 2026-12-01; the last quarter in the table averages the 44 trading days so far.
-
-## Quarterly average prices and cracks (USD/bbl)
+## Quarterly average prices and cracks
 
 | quarter | brent | gasoline_crack_usgc | diesel_crack_usgc | gasoline_crack_nyh | diesel_crack_nyh |
 |---|---:|---:|---:|---:|---:|
@@ -100,7 +102,7 @@ Prices run to 2026-12-01; the last quarter in the table averages the 44 trading 
 | next month, remaining days | 2016-2021 | 0.37 | 0.75 | 0.004 | 72 |
 | next month, remaining days | 2022-2025 | 0.22 | 1.55 | 0.026 | 48 |
 
-## Long ORLEN / short MSCI Poland for one month after a positive surprise (short after a negative one), 20 bp per switch
+## Long ORLEN / short MSCI Poland for one month after a positive surprise, short after a negative one (20 bp per unit of turnover)
 
 | Period | Return | Volatility | Sharpe | Months up | n |
 |---|---:|---:|---:|---:|---:|
