@@ -1,8 +1,118 @@
-# Crack spreads: refining margins as a trade and as a forecast
+# Refining margins: a nowcast of ORLEN's margin, and crack spreads as a trade and a forecast
 
-A refiner buys crude oil and sells gasoline and diesel. The crack spread, the price of the products minus the price
-of the crude, is its gross margin, and NYMEX futures let anyone trade it. Three questions follow for a commodity
-portfolio manager:
+A refiner buys crude oil and sells gasoline and diesel; the difference is its margin. This repository studies that
+margin from two sides:
+
+1. **[ORLEN's refining margin, nowcast from public prices](#part-1-orlens-refining-margin-nowcast-from-public-prices).**
+   ORLEN, the largest company in the WIG20, stopped publishing its monthly model margin after 2025. Free daily US
+   product prices estimate the next published number on the last day of the period with half the error of waiting
+   for it, and ORLEN's shares have priced the margin when ORLEN published it.
+2. **[Crack spreads as a trade and as a forecast](#part-2-crack-spreads-as-a-trade-and-as-a-forecast).** NYMEX
+   crack spreads, 1983-2024: what kind of series they are, whether mean reversion or seasonality can be traded, and
+   whether wide product margins forecast the price of crude.
+
+![ORLEN refining margin, published values and nowcasts](results/orlen/orlen_nowcast.png)
+
+## Part 1. ORLEN's refining margin, nowcast from public prices
+
+ORLEN published a monthly model refining margin until December 2025. In 2026 it switched to a quarterly "CEE
+refining margin indicator" that also includes the crude differential and freight, so between publications investors
+have no official number. `crack orlen` estimates the next published value on the last day of the period from free
+daily EIA spot prices (via FRED):
+
+> nowcast for period *t* = last published margin + β' × (change in average gasoline crack, diesel crack and Brent
+> from *t*-1 to *t*)
+
+with β from an expanding regression of past margin changes on past crack changes, estimated only on data before
+*t*. European product prices (ARA diesel, Eurobob) are not free; US Gulf Coast (USGC) or New York Harbor (NYH)
+cracks stand in for them, because the Atlantic basin trades the same barrels.
+
+### The nowcast halves the error of waiting for the number
+
+Out of sample, 2014-2025, US Gulf Coast cracks (USD/bbl; DM t > 0 means the nowcast is more accurate than the last
+published value; Newey-West):
+
+| Frequency | Period | n | RMSE nowcast | RMSE last published | DM t | Direction right |
+|---|---|---:|---:|---:|---:|---:|
+| Quarterly | 2014-2025 | 48 | 1.59 | 4.28 | 1.67 | 77% |
+| Quarterly | 2014-2021 | 32 | 1.20 | 1.67 | 3.04 | 69% |
+| Quarterly | 2022-2025 | 16 | 2.17 | 7.02 | 1.82 | 94% |
+| Monthly | 2014-2025 | 144 | 1.72 | 3.44 | 2.60 | 81% |
+| Monthly | 2014-2021 | 96 | 1.00 | 1.61 | 4.06 | 77% |
+| Monthly | 2022-2025 | 48 | 2.63 | 5.51 | 2.75 | 88% |
+
+- New York Harbor cracks do almost as well (quarterly RMSE 1.87, monthly 2.40); Gulf Coast diesel is closer to the
+  export barrel that reaches Europe.
+- **ORLEN's formula changed in 2022.** One level regression leaves a mean residual of -4.3 USD/bbl in 2021 and +1.9
+  to +3.3 in 2023-2025, and from 2022 the workbook relabels the differential (no longer Brent/Urals) and stops
+  reporting the downstream margin. A model in changes is robust to such a break; a model in levels is not.
+
+### The new CEE indicator
+
+The CEE indicator has only been published for three quarters, too few to estimate anything, so its nowcast chains
+from the last published CEE value with the betas of the old margin:
+
+| Quarter | Previous quarter | Nowcast (USGC) | Nowcast (NYH) | Published |
+|---|---:|---:|---:|---:|
+| 2026 Q2 | 12.9 | 22.7 | 21.2 | 14.5 |
+| 2026 Q3 | 14.5 | 32.8 | 25.7 | 35.9 |
+| 2026 Q4 | 35.9 | **21.9** | **20.3** | not yet |
+
+- Q3 was caught; Q2 was not: US cracks jumped in Q2 2026 while the CEE indicator, which carries freight and the
+  differential, barely moved. Two checks are not a test.
+- The Q4 nowcast uses the 44 trading days to 1 December 2026: US diesel cracks fell from 85 to 75 USD/bbl and
+  gasoline cracks collapsed.
+
+### ORLEN's shares price the margin when ORLEN publishes it
+
+The nowcast surprise (nowcast minus the last published value) is known at the end of a month; ORLEN published the
+monthly margin in the first days of the next month. Regressions of ORLEN's excess return over MSCI Poland in PLN on
+the surprise (% per USD/bbl, Newey-West t):
+
+| Excess return over | 2011-2025 | 2011-2015 | 2016-2021 | 2022-2025 |
+|---|---|---|---|---|
+| The first 6 trading days of the next month | +0.39 (t = 5.6) | t = 2.8 | t = 4.1 | t = 5.1 |
+| The rest of the next month | t = 1.2 | | | |
+| The whole next month | +0.55 (t = 3.8) | t = -0.2 | t = 3.2 | t = 3.6 |
+| The whole next month, with the Brent change as control | t = 3.9 (Brent: t = -0.9) | | | |
+
+- **The lag sits in the publication window.** It is positive in every subperiod in the first six days; in
+  2011-2015 a reversal later in the month cancelled it.
+- **It is not the oil-price effect.** Driesprong, Jacobsen and Maat (2008) find that oil price changes predict
+  stock returns; the month-end change in Brent adds nothing here. Gradual diffusion of commodity news (Hong and
+  Stein 1999; Valcarcel, Vivian and Wohar 2017; Ho 2023) would spread the lag over weeks: investors appear to wait
+  for ORLEN's own number.
+- **A lead to follow, not a strategy.** Long ORLEN and short the market for a month after a positive surprise earned
+  a Sharpe ratio of 0.52 after 20 bp per unit of turnover over 2011-2025, all of it from 2019 on (1.12; 0.01 in
+  2011-2018). Several specifications were looked at, ORLEN is part of the benchmark, and if the lag comes from the
+  monthly publication it ends with the quarterly indicator; whether a quarterly version exists around ORLEN's
+  results is the next test.
+- **Politics sits between the margin and the shareholder.** In 2022-2025 the same-month link between the margin and
+  the shares turned negative (t = -1.6). In November 2023 ORLEN fell 9.3% in a day on a plan to make it fund the
+  household energy price freeze ([Bloomberg](https://www.bnnbloomberg.ca/poland-s-top-refiner-orlen-plunges-on-new-windfall-tax-plan-1.2004895)), and in 2026 the government capped fuel prices and
+  proposed a 60% levy on excess revenue of oil companies for March-December 2026
+  ([Reuters via Euronext](https://live.euronext.com/en/financial-news/poland-revive-windfall-tax-oil-firms-use-proceeds-fuel-price-relief)). A high 2026 margin is not the same as a high 2026 profit for shareholders.
+  ORLEN's 2026 methodology also lowered the margin levels it reports for earlier periods ([XTB](https://www.xtb.com/en/market-analysis/orlen-beats-expectations-with-its-best-quarter-since-2023)), which is
+  why the CEE nowcast chains from the last published CEE value instead of from the old series.
+
+### Data and limits
+
+- **ORLEN**: the public macro-data workbook ([3Q26 file](https://www.orlen.pl/content/dam/internet/orlen/pl/pl/relacje-inwestorskie/prezentacje/dane-makro/2026/3q26/Raport-pelny-dane-makro-3Q26.xlsx)), extracted to `data/orlen/` by
+  `crack orlen-download` (a newer quarterly file: `--workbook-url`).
+- **Prices**: EIA spot prices from FRED (DCOILBRENTEU, DGASUSGULF, DDFUELUSGULF, DGASNYH, DDFUELNYH) in
+  `data/fred/`, public domain, refreshed by `crack orlen-download`.
+- **Shares**: ORLEN (PKN.WA) and iShares MSCI Poland (EPOL) converted to PLN, from Yahoo Finance. They are not
+  redistributed: `crack orlen-download --equity` saves them to the git-ignored `data/equity/`; without them the
+  share tests are skipped.
+- Full tables: [`results/orlen/summary.md`](results/orlen/summary.md).
+- **Limits.** Three quarters of the new indicator are not a test of it. The US-Europe basis and freight can
+  diverge in a supply shock, as in Q2 2026. The proxy says nothing about ORLEN's actual crude slate, hedges or
+  inventory effects (LIFO), which drive reported earnings.
+
+## Part 2. Crack spreads as a trade and as a forecast
+
+The crack spread, the price of the products minus the price of the crude, is a refiner's gross margin, and NYMEX
+futures let anyone trade it. Three questions follow for a commodity portfolio manager:
 
 1. **What kind of series is a crack spread?** Is it stationary, how fast does it mean-revert, how seasonal is it,
    and does the crude benchmark matter?
@@ -32,66 +142,6 @@ The data are daily NYMEX futures for WTI, RBOB gasoline and heating oil/ULSD:
 - **Product spreads do not forecast WTI.** Out of sample, at 1 to 24 months, every spread model is worse than the
   no-change forecast (mean squared forecast error 2-30% higher). When the heating oil crack is wide, it is diesel
   that falls; crude does not move.
-
-## ORLEN's refining margin, nowcast from public prices
-
-ORLEN, the largest company in the WIG20, published a monthly model refining margin until December 2025. In 2026 it
-switched to a quarterly "CEE refining margin indicator" that also includes the crude differential and freight, so
-between publications investors have no official number. `crack orlen` estimates the next published value on the
-last day of the period from free daily EIA spot prices (via FRED): the last published value plus the change in
-monthly-average US Gulf Coast (or New York Harbor) gasoline and diesel cracks and Brent, with betas from an
-expanding regression on 2008-2025. European product prices are not free; US cracks stand in for them because the
-Atlantic basin trades the same barrels.
-
-- **The nowcast halves the error of waiting for the number.** Out of sample in 2014-2025, the quarterly RMSE is
-  1.6 USD/bbl against 4.3 for the last published quarter (Diebold-Mariano t = 1.7); monthly it is 1.7 against 3.4
-  (t = 2.6), and the direction of the change is right 81% of the time. In calm years (2014-2021) the gain is
-  smaller (quarterly RMSE 1.2 against 1.7, t = 3.0), in volatile ones (2022-2025) larger (2.2 against 7.0).
-- **ORLEN's formula changed in 2022.** A single level regression leaves a residual of -4.3 USD/bbl in 2021 and
-  +1.9 to +3.3 in 2023-2025, and from 2022 the workbook relabels the differential (no longer Brent/Urals) and
-  stops reporting the downstream margin. Working in changes
-  makes the nowcast robust to such breaks; a model in levels is not.
-- **The new CEE indicator, two checks so far.** With the old betas, the nowcast for Q3 2026 was 32.8 against a
-  published 35.9 (the last published quarter said 14.5). For Q2 it was 22.7 against 14.5: US cracks jumped in
-  Q2 2026 while the CEE indicator, which carries freight and the differential, barely moved.
-- **Q4 2026 nowcast: about 22 USD/bbl** (20 with New York Harbor cracks), down from 35.9 in Q3, on the 44
-  trading days to 1 December 2026. US diesel cracks fell from 85 to 75 USD/bbl and gasoline cracks collapsed.
-
-- **ORLEN's shares price the margin when ORLEN publishes it.** The nowcast surprise (nowcast minus the last
-  published value), known at the end of a month, predicts ORLEN's excess return over MSCI Poland in PLN over the
-  first six trading days of the next month, the window in which ORLEN published the monthly margin: +0.39% per
-  USD/bbl in 2011-2025 (Newey-West t = 5.6), and positive in every subperiod (t = 2.8 in 2011-2015, 4.1 in
-  2016-2021, 5.1 in 2022-2025). Over the rest of the month it adds nothing (t = 1.2). Over the whole next month the
-  effect is +0.55% per USD/bbl (t = 3.8), but in 2011-2015 a reversal later in the month cancelled it.
-- **It is not the oil-price effect.** Driesprong, Jacobsen and Maat (2008) find that oil price changes predict
-  stock returns; with the month-end change in Brent as a control the surprise keeps its size (t = 3.9) and Brent
-  adds nothing (t = -0.9). The lag sits in the publication window rather than spreading over weeks, as gradual
-  diffusion of commodity news (Hong and Stein 1999; Valcarcel, Vivian and Wohar 2017; Ho 2023) would suggest:
-  investors appear to wait for ORLEN's own number.
-- **A lead to follow, not a strategy.** Going long ORLEN and short the market for a month after a positive
-  surprise earned a Sharpe ratio of 0.52 after 20 bp per switch over 2011-2025, all of it from 2019 on (1.12; 0.01
-  in 2011-2018). Several specifications were looked at, ORLEN is part of the benchmark, and if the lag comes from
-  the monthly publication, it ends with the quarterly CEE indicator in 2026; whether a quarterly version exists
-  around ORLEN's results is the next test.
-- **Politics sits between the margin and the shareholder.** In 2022-2025 the same-month link between the margin
-  and the shares turned negative (t = -1.6). That fits the period: in November 2023 ORLEN fell 9.3% in a day on a
-  plan to make it fund the household energy price freeze ([Bloomberg](https://www.bnnbloomberg.ca/poland-s-top-refiner-orlen-plunges-on-new-windfall-tax-plan-1.2004895)),
-  and in 2026 the government capped fuel prices and proposed a 60% levy on excess revenue of oil companies for
-  March-December 2026 ([Reuters via Euronext](https://live.euronext.com/en/financial-news/poland-revive-windfall-tax-oil-firms-use-proceeds-fuel-price-relief)).
-  A high 2026 margin is therefore not the same as a high 2026 profit for shareholders. ORLEN's 2026 methodology
-  also lowered the margin levels it reports for earlier periods ([XTB](https://www.xtb.com/en/market-analysis/orlen-beats-expectations-with-its-best-quarter-since-2023)),
-  which is why the CEE nowcast chains from the last published CEE value instead of from the old series.
-
-![ORLEN refining margin, published values and nowcasts](results/orlen/orlen_nowcast.png)
-
-Data: ORLEN's public macro-data workbook ([3Q26 file](https://www.orlen.pl/content/dam/internet/orlen/pl/pl/relacje-inwestorskie/prezentacje/dane-makro/2026/3q26/Raport-pelny-dane-makro-3Q26.xlsx),
-extracted to `data/orlen/` with `orlen.extract_workbook`) and EIA spot prices from FRED (DCOILBRENTEU, DGASUSGULF,
-DDFUELUSGULF, DGASNYH, DDFUELNYH) in `data/fred/`, refreshed with `crack orlen-download`. ORLEN and MSCI Poland
-(EPOL, converted to PLN) prices come from Yahoo Finance and are not redistributed: `crack orlen-download --equity`
-saves them to the git-ignored `data/equity/`. Full tables are in
-`results/orlen/summary.md`. Limits: two quarters of the new indicator are not a test of it; the US-Europe basis and
-freight can diverge in a supply shock, as in Q2 2026; and the proxy says nothing about ORLEN's actual crude slate,
-hedges or inventory effects.
 
 ## What the literature says, and what is left open
 
@@ -343,7 +393,7 @@ an export from a broker or Barchart, the code needs only new spread weights:
 
 Simon (1999) and Mitchell (2010) are the benchmarks to compare with.
 
-## What this means for a portfolio manager
+## What this means for a portfolio manager (both parts)
 
 1. **Treat a crack as a carry trade with event risk, not as a mean-reverting pair.** Its return came from the shape
    of the futures curves, and its risk comes from regime shifts: the WTI dislocation, the 2020 crash, the 2022
@@ -353,6 +403,10 @@ Simon (1999) and Mitchell (2010) are the benchmarks to compare with.
 3. **Measure the crack against the crude your refinery actually buys.** Against Brent the margin behaves far more
    regularly than against WTI.
 4. **Do not use crack spreads to call crude.** Wide margins close through product prices.
+5. **For ORLEN, compute the margin yourself instead of waiting for it.** Public US cracks give the next published
+   value at the end of the period with half the error of the last published number, and the shares have moved
+   when the number came out. Weigh it against the political risk that now caps what a high margin is worth to
+   shareholders.
 
 ## Limitations
 
@@ -368,11 +422,11 @@ Simon (1999) and Mitchell (2010) are the benchmarks to compare with.
 ## Usage
 
 ```bash
-pip install -e .            # or pip install -r requirements-lock.txt for the tested versions
+pip install -e ".[orlen]"   # or pip install -r requirements-lock.txt for the tested versions
 crack download              # pinned roll-adjusted futures (EIA prices are in data/eia/)
 crack run                   # all tables and figures in about 10 seconds; results/*.csv and results/summary.md
 crack orlen                 # ORLEN refining margin nowcast; results/orlen/
-crack orlen-download        # refresh the FRED spot prices used by the nowcast (--equity: ORLEN shares from Yahoo)
+crack orlen-download        # refresh FRED prices and ORLEN's workbook (--equity: ORLEN shares from Yahoo)
 pytest
 ```
 
@@ -386,7 +440,10 @@ pytest
 | `strategy.py` | P&L, sizing, costs, z-score and seasonal rules, walk-forward choice |
 | `forecast.py` | Verleger forecasts, Pesaran-Timmermann, which leg adjusts |
 | `report.py` | tables, figures, summary |
-| `orlen.py` | ORLEN workbook extraction, FRED prices, change-based nowcast, accuracy tests, CEE indicator check |
+| `orlen/sources.py` | ORLEN workbook extraction and download, FRED spot prices, Yahoo share prices |
+| `orlen/model.py` | cracks from daily prices, change-based nowcast, accuracy and Diebold-Mariano, formula breaks, CEE check |
+| `orlen/equity.py` | ORLEN's excess return and the margin surprise, publication window, long/short strategy |
+| `orlen/report.py` | `results/orlen`: tables, figure, summary |
 
 ## References
 
