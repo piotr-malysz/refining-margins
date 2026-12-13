@@ -28,6 +28,14 @@ non-stationary only because of the 2011-2014 WTI discount. ORLEN's new quarterly
 quarters, too few to test; the nowcast for 2026 Q4 is 21.9 USD/bbl (Gulf Coast) and 20.3 (New York Harbor). Politics
 now sits between the margin and the shareholder: price caps and a proposed 60 % levy on excess revenue in 2026.
 
+![ORLEN refining margin, published values and nowcasts](results/orlen/orlen_nowcast.png)
+
+*ORLEN's published margin and its nowcast from US Gulf Coast cracks at each quarter end.*
+
+![Crack spreads: mean reversion rule against holding the crack](results/trading.png)
+
+*The z-score mean-reversion rule on each crack, against holding the 3-2-1 crack long (dashed).*
+
 ## How it was done
 
 - **ORLEN nowcast:** the last published margin plus estimated betas times the change in average Gulf Coast gasoline
@@ -40,19 +48,9 @@ now sits between the margin and the shareholder: price caps and a proposed 60 % 
 
 ## More
 
-- [DETAILS.md](DETAILS.md): both parts in full, literature, data, design, every result, what it means for a portfolio
-  manager, limitations, the module map and references
+- [DETAILS.md](DETAILS.md): how to install and run it, both parts in full, literature, data, design, every result,
+  what it means for a portfolio manager, limitations, the module map and references
 - [results/orlen/summary.md](results/orlen/summary.md) and `results/summary.md`: all tables
-
-## Quick start
-
-```bash
-pip install -e ".[orlen]"   # or pip install -r requirements-lock.txt for the tested versions
-crack download              # pinned roll-adjusted futures (EIA prices are in data/eia/)
-crack run                   # all crack-spread tables and figures in about 10 seconds
-crack orlen                 # ORLEN refining margin nowcast; results/orlen/
-pytest
-```
 
 ## Data and licence
 
