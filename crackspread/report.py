@@ -80,11 +80,8 @@ def carry(levels: pd.DataFrame, returns: pd.DataFrame, s: pd.DataFrame) -> pd.Da
     accumulates on roll days and is the roll yield (positive when product curves are more backwardated than crude).
     """
     rows = []
-    crude_px = levels.cl.where(levels.cl > 5.0).ffill()
     for name in spreads.SPREADS:
-        w = spreads.WEIGHTS[name]
-        idx = levels.index.intersection(returns.index)
-        pnl = sum(w[k] * (crude_px if k == "cl" else levels[k]).shift(1).loc[idx] * returns.loc[idx, k] for k in w)
+        pnl = st.unit_pnl(name, levels, returns).pnl
         for period, (a, b) in {"all": (OOS_START[name], "2024-04-05"), **SUBPERIODS[name]}.items():
             x = pnl.loc[a:b].dropna()
             q = s[name].loc[x.index[0] - pd.Timedelta(days=7) : b].dropna()
@@ -153,7 +150,8 @@ def trading(s: pd.DataFrame, legs: dict, cost_bp: float) -> dict:
     return {k: (pd.concat(v) if k in ("grid", "chosen") else pd.DataFrame(v)) for k, v in out.items()}
 
 
-def run(levels: pd.DataFrame, returns: pd.DataFrame, out: Path, cost_bp: float = 2.0) -> dict:
+def run(levels: pd.DataFrame, returns: pd.DataFrame, out: Path, cost_bp: float = 2.0, filled: pd.DataFrame | None = None) -> dict:
+    """``filled``: the table of ``data.fill_missing``, added to the results."""
     warnings.simplefilter("ignore")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -173,6 +171,8 @@ def run(levels: pd.DataFrame, returns: pd.DataFrame, out: Path, cost_bp: float =
     tables["carry"] = carry(levels, returns, s)
     tr = trading(s, legs, cost_bp)
     tables |= {f"trading_{k}": v for k, v in tr.items()}
+    if filled is not None:
+        tables["returns_filled"] = filled
     for name, df in tables.items():
         df.to_csv(out / f"{name}.csv", index=False)
     figures(s, sb, legs, tables, out, cost_bp)
@@ -240,6 +240,7 @@ def figures(s, sb, legs, tables, out: Path, cost_bp: float):
         ax.axhline(0, color="#9c9c9c", linewidth=0.8)
         ax.set_xscale("log")
         ax.set_xticks([20, 60, 120, 250], ["20", "60", "120", "250"])
+        ax.minorticks_off()
         ax.set_xlabel("lookback (days)", fontsize=8)
         _style(ax, spreads.LABELS[name])
     axes[0].set_ylabel("net Sharpe ratio", fontsize=8)
@@ -249,6 +250,8 @@ def figures(s, sb, legs, tables, out: Path, cost_bp: float):
 
 def summary(tables: dict, out: Path):
     parts = ["# Results", ""]
+    if "returns_filled" in tables:
+        parts += ["## Roll days without a return in the futures file, filled from the EIA's contracts 1 and 2", "", fmt(tables["returns_filled"], {"leg": "Leg", "from": "from", "roll_days": "roll days", "without_return": "no return in the file", "filled": "filled", "left_out": "left out (no EIA price)", "other_days_filled": "other days filled"}, dict.fromkeys(("roll_days", "without_return", "filled", "left_out", "other_days_filled"), 0)), ""]
     u = pd.concat([tables["unit_roots"], tables["unit_roots_brent"]])
     parts += ["## Unit roots and half-lives (weekly)", "", fmt(u, {"crude": "Crude", "spread": "Spread", "period": "Period", "weeks": "weeks", "mean": "mean $/bbl", "sd": "sd", "adf_stat": "ADF", "adf_p": "ADF p", "kpss_stat": "KPSS", "kpss_p": "KPSS p", "half_life_weeks": "half-life (weeks)"}, {"weeks": 0, "adf_p": 3, "kpss_p": 3, "half_life_weeks": 1}), ""]
     j = tables["johansen"]

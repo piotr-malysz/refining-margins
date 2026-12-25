@@ -40,8 +40,9 @@ def main(argv=None):
         print(f"results written to {Path(args.out) / 'orlen'}")
         return
     levels = data.load_levels(Path(args.eia))
-    returns = data.load_returns(data.download_returns(Path(args.returns)))
-    report.run(levels, returns, Path(args.out), cost_bp=args.cost_bp)
+    following = data.load_levels(Path(args.eia), files=data.EIA_NEXT)
+    returns, filled = data.fill_missing(data.load_returns(data.download_returns(Path(args.returns))), levels, following)
+    report.run(levels, returns, Path(args.out), cost_bp=args.cost_bp, filled=filled)
     print(f"results written to {args.out}")
 
 

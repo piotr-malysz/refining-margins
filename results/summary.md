@@ -1,5 +1,13 @@
 # Results
 
+## Roll days without a return in the futures file, filled from the EIA's contracts 1 and 2
+
+| Leg | from | roll days | no return in the file | filled | left out (no EIA price) | other days filled |
+|---|---:|---:|---:|---:|---:|---:|
+| cl | 1989-01-05 | 423 | 420 | 403 | 17 | 203 |
+| rb | 2005-10-06 | 220 | 215 | 209 | 6 | 5 |
+| ho | 1986-07-07 | 453 | 434 | 276 | 158 | 131 |
+
 ## Unit roots and half-lives (weekly)
 
 | Crude | Spread | Period | weeks | mean $/bbl | sd | ADF | ADF p | KPSS | KPSS p | half-life (weeks) |
@@ -37,57 +45,57 @@
 
 | Spread | Month | level dev $/bbl | t | earned % | t |
 |---|---:|---:|---:|---:|---:|
-| gasoline | 1 | -4.30 | -5.38 | 0.75 | 0.41 |
-| gasoline | 2 | -2.18 | -2.57 | 1.65 | 1.13 |
-| gasoline | 3 | 4.48 | 4.78 | 1.28 | 0.64 |
-| gasoline | 4 | 5.13 | 7.80 | 3.35 | 1.32 |
-| gasoline | 5 | 6.36 | 5.16 | 3.86 | 2.65 |
-| gasoline | 6 | 5.44 | 4.12 | -1.20 | -0.67 |
-| gasoline | 7 | 4.17 | 4.06 | 1.97 | 1.05 |
-| gasoline | 8 | 2.30 | 2.41 | 2.15 | 0.59 |
-| gasoline | 9 | -3.63 | -3.12 | 1.25 | 0.49 |
-| gasoline | 10 | -5.16 | -5.13 | -0.10 | -0.06 |
-| gasoline | 11 | -6.00 | -6.86 | 2.95 | 2.17 |
-| gasoline | 12 | -5.70 | -5.82 | 3.34 | 2.74 |
-| heating_oil | 1 | 0.68 | 1.54 | 2.25 | 1.09 |
-| heating_oil | 2 | 0.12 | 0.24 | -0.10 | -0.07 |
-| heating_oil | 3 | -0.48 | -1.46 | 1.18 | 0.80 |
-| heating_oil | 4 | -0.63 | -0.96 | 2.62 | 0.97 |
-| heating_oil | 5 | -1.25 | -2.19 | 0.87 | 0.59 |
-| heating_oil | 6 | -1.03 | -1.83 | 0.00 | 0.00 |
-| heating_oil | 7 | -1.32 | -4.56 | 0.15 | 0.12 |
-| heating_oil | 8 | 0.03 | 0.08 | 3.29 | 1.84 |
-| heating_oil | 9 | 0.70 | 1.57 | 0.03 | 0.03 |
-| heating_oil | 10 | 1.57 | 2.50 | 0.98 | 0.62 |
-| heating_oil | 11 | 1.32 | 3.63 | 1.61 | 1.05 |
-| heating_oil | 12 | 0.98 | 2.34 | 1.32 | 0.60 |
-| 321 | 1 | -2.73 | -3.62 | 1.62 | 1.00 |
-| 321 | 2 | -1.40 | -1.78 | 0.57 | 0.42 |
-| 321 | 3 | 2.80 | 4.51 | 0.43 | 0.28 |
-| 321 | 4 | 3.27 | 4.88 | 3.27 | 1.33 |
-| 321 | 5 | 3.83 | 3.59 | 2.55 | 1.81 |
-| 321 | 6 | 3.39 | 2.90 | -1.26 | -0.82 |
-| 321 | 7 | 2.22 | 3.07 | 1.45 | 0.86 |
-| 321 | 8 | 1.70 | 1.91 | 2.95 | 1.02 |
-| 321 | 9 | -2.15 | -2.31 | 1.06 | 0.53 |
-| 321 | 10 | -2.67 | -3.02 | 0.31 | 0.21 |
-| 321 | 11 | -3.45 | -5.60 | 2.17 | 1.71 |
-| 321 | 12 | -3.73 | -4.49 | 2.41 | 2.24 |
+| gasoline | 1 | -4.30 | -5.38 | 0.36 | 0.22 |
+| gasoline | 2 | -2.18 | -2.57 | 1.90 | 1.22 |
+| gasoline | 3 | 4.48 | 4.78 | 1.44 | 0.74 |
+| gasoline | 4 | 5.13 | 7.80 | 3.23 | 1.53 |
+| gasoline | 5 | 6.36 | 5.16 | 3.04 | 1.88 |
+| gasoline | 6 | 5.44 | 4.12 | -0.70 | -0.54 |
+| gasoline | 7 | 4.17 | 4.06 | 2.15 | 1.31 |
+| gasoline | 8 | 2.30 | 2.41 | 0.06 | 0.02 |
+| gasoline | 9 | -3.63 | -3.12 | -1.24 | -0.50 |
+| gasoline | 10 | -5.16 | -5.13 | 1.06 | 0.77 |
+| gasoline | 11 | -6.00 | -6.86 | 2.87 | 2.40 |
+| gasoline | 12 | -5.70 | -5.82 | 3.87 | 3.78 |
+| heating_oil | 1 | 0.68 | 1.54 | -1.12 | -0.52 |
+| heating_oil | 2 | 0.12 | 0.24 | 1.50 | 1.06 |
+| heating_oil | 3 | -0.48 | -1.46 | 1.88 | 1.22 |
+| heating_oil | 4 | -0.63 | -0.96 | 1.77 | 0.76 |
+| heating_oil | 5 | -1.25 | -2.19 | -0.90 | -0.83 |
+| heating_oil | 6 | -1.03 | -1.83 | 0.78 | 0.92 |
+| heating_oil | 7 | -1.32 | -4.56 | 0.72 | 0.89 |
+| heating_oil | 8 | 0.03 | 0.08 | 2.93 | 3.02 |
+| heating_oil | 9 | 0.70 | 1.57 | -0.48 | -0.54 |
+| heating_oil | 10 | 1.57 | 2.50 | 0.09 | 0.07 |
+| heating_oil | 11 | 1.32 | 3.63 | 0.41 | 0.44 |
+| heating_oil | 12 | 0.98 | 2.34 | 1.32 | 0.58 |
+| 321 | 1 | -2.73 | -3.62 | 0.53 | 0.41 |
+| 321 | 2 | -1.40 | -1.78 | 1.54 | 1.01 |
+| 321 | 3 | 2.80 | 4.51 | 1.47 | 0.98 |
+| 321 | 4 | 3.27 | 4.88 | 3.25 | 1.50 |
+| 321 | 5 | 3.83 | 3.59 | 1.91 | 1.38 |
+| 321 | 6 | 3.39 | 2.90 | -0.54 | -0.49 |
+| 321 | 7 | 2.22 | 3.07 | 1.71 | 1.24 |
+| 321 | 8 | 1.70 | 1.91 | 1.00 | 0.41 |
+| 321 | 9 | -2.15 | -2.31 | -1.13 | -0.63 |
+| 321 | 10 | -2.67 | -3.02 | 1.31 | 0.96 |
+| 321 | 11 | -3.45 | -5.60 | 1.91 | 1.80 |
+| 321 | 12 | -3.73 | -4.49 | 2.26 | 2.66 |
 
 ## Which leg closes a wide spread (full sample, Newey-West t)
 
 | Spread | months | crude | t | product | t | spread | t | futures P&L | t | n |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| heating oil | 1 | -0.00 | -0.07 | -0.12 | -3.63 | -0.12 | -2.87 | -0.05 | -1.12 | 459 |
-| heating oil | 3 | 0.00 | 0.00 | -0.31 | -3.49 | -0.31 | -4.57 | -0.09 | -0.81 | 457 |
-| heating oil | 6 | -0.12 | -0.64 | -0.57 | -3.68 | -0.45 | -5.34 | -0.18 | -0.85 | 454 |
-| heating oil | 12 | -0.17 | -0.54 | -0.61 | -2.15 | -0.44 | -5.72 | -0.53 | -1.16 | 448 |
-| heating oil | 24 | -0.13 | -0.21 | -0.58 | -0.99 | -0.46 | -4.85 | -0.79 | -1.01 | 436 |
-| gasoline | 1 | 0.22 | 1.86 | 0.04 | 0.38 | -0.18 | -4.29 | -0.08 | -1.54 | 221 |
-| gasoline | 3 | 0.42 | 1.52 | -0.13 | -0.45 | -0.55 | -6.08 | -0.15 | -1.02 | 219 |
-| gasoline | 6 | 0.37 | 0.94 | -0.51 | -1.19 | -0.87 | -6.98 | -0.09 | -0.44 | 216 |
-| gasoline | 12 | 0.82 | 1.59 | 0.33 | 0.64 | -0.49 | -6.99 | -0.23 | -0.99 | 210 |
-| gasoline | 24 | 0.93 | 1.74 | 0.32 | 0.57 | -0.61 | -5.64 | 0.00 | 0.01 | 198 |
+| heating oil | 1 | -0.00 | -0.07 | -0.12 | -3.63 | -0.12 | -2.87 | -0.08 | -1.48 | 459 |
+| heating oil | 3 | 0.00 | 0.00 | -0.31 | -3.49 | -0.31 | -4.57 | -0.13 | -1.22 | 457 |
+| heating oil | 6 | -0.12 | -0.64 | -0.57 | -3.68 | -0.45 | -5.34 | -0.21 | -1.15 | 454 |
+| heating oil | 12 | -0.17 | -0.54 | -0.61 | -2.15 | -0.44 | -5.72 | -0.34 | -1.10 | 448 |
+| heating oil | 24 | -0.13 | -0.21 | -0.58 | -0.99 | -0.46 | -4.85 | -0.06 | -0.11 | 436 |
+| gasoline | 1 | 0.22 | 1.86 | 0.04 | 0.38 | -0.18 | -4.29 | -0.11 | -2.13 | 221 |
+| gasoline | 3 | 0.42 | 1.52 | -0.13 | -0.45 | -0.55 | -6.08 | -0.23 | -1.88 | 219 |
+| gasoline | 6 | 0.37 | 0.94 | -0.51 | -1.19 | -0.87 | -6.98 | -0.32 | -1.46 | 216 |
+| gasoline | 12 | 0.82 | 1.59 | 0.33 | 0.64 | -0.49 | -6.99 | -0.20 | -0.84 | 210 |
+| gasoline | 24 | 0.93 | 1.74 | 0.32 | 0.57 | -0.61 | -5.64 | -0.23 | -0.60 | 198 |
 
 ## Do product spreads forecast WTI? (out of sample)
 
@@ -118,175 +126,175 @@
 
 | Spread | Period | years | P&L | quoted spread change | roll yield |
 |---|---:|---:|---:|---:|---:|
-| gasoline | all | 13.2 | 17.94 | 1.41 | 16.53 |
-| gasoline | 2011-2017 | 7.0 | 20.70 | 0.55 | 20.15 |
-| gasoline | 2018-2024 | 6.2 | 14.87 | 2.65 | 12.21 |
-| heating_oil | all | 28.0 | 6.62 | 1.00 | 5.61 |
-| heating_oil | 1992-2004 | 9.2 | 0.26 | 0.92 | -0.66 |
-| heating_oil | 2005-2014 | 9.6 | 3.03 | 1.50 | 1.53 |
-| heating_oil | 2015-2024 | 9.2 | 16.72 | 0.57 | 16.14 |
-| 321 | all | 13.2 | 17.08 | 1.30 | 15.78 |
-| 321 | 2011-2017 | 6.9 | 18.37 | 0.89 | 17.48 |
-| 321 | 2018-2024 | 6.2 | 15.64 | 1.96 | 13.68 |
+| gasoline | all | 13.3 | 14.90 | 1.40 | 13.51 |
+| gasoline | 2011-2017 | 7.0 | 17.20 | 0.55 | 16.65 |
+| gasoline | 2018-2024 | 6.3 | 12.35 | 2.35 | 10.01 |
+| heating_oil | all | 31.8 | 4.89 | 0.88 | 4.01 |
+| heating_oil | 1992-2004 | 12.5 | 0.82 | 0.67 | 0.14 |
+| heating_oil | 2005-2014 | 10.0 | 1.48 | 1.44 | 0.04 |
+| heating_oil | 2015-2024 | 9.3 | 14.05 | 0.57 | 13.48 |
+| 321 | all | 13.3 | 13.94 | 1.29 | 12.66 |
+| 321 | 2011-2017 | 7.0 | 14.19 | 0.88 | 13.31 |
+| 321 | 2018-2024 | 6.3 | 13.67 | 1.74 | 11.93 |
 
 ## Trading
 
 | Spread | Strategy | Period | SR net | SR gross | t | ann. return | ann. vol | max DD @10% | in market | trades/yr |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| gasoline | mean reversion (L=60, k=2, deseasonalized) | all | -0.13 | -0.09 | -0.40 | -1.1% | 8.3% | -39.1% | 45.1% | 3.5 |
-| gasoline | mean reversion (L=60, k=2, deseasonalized) | 2011-2017 | -0.36 | -0.32 | -0.74 | -3.3% | 9.1% | -36.1% | 49.5% | 3.6 |
-| gasoline | mean reversion (L=60, k=2, deseasonalized) | 2018-2024 | 0.17 | 0.21 | 0.43 | 1.3% | 7.3% | -19.7% | 40.1% | 3.5 |
-| gasoline | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | -0.13 | -0.09 | -0.38 | -1.0% | 7.9% | -40.9% | 44.9% | 3.5 |
-| gasoline | seasonal rule | all | -0.01 | 0.03 | -0.03 | -0.1% | 12.1% | -42.1% | 100.0% | 2.7 |
-| gasoline | seasonal rule | 2011-2017 | -0.27 | -0.23 | -0.63 | -3.3% | 12.2% | -33.6% | 100.0% | 2.2 |
-| gasoline | seasonal rule | 2018-2024 | 0.30 | 0.34 | 0.73 | 3.5% | 11.9% | -26.7% | 100.0% | 3.4 |
-| gasoline | seasonal rule | all, without Mar-May 2020 | 0.04 | 0.09 | 0.13 | 0.4% | 11.2% | -37.5% | 100.0% | 2.7 |
-| gasoline | mean reversion, walk-forward choice | all | -0.17 | -0.12 | -0.60 | -1.5% | 8.8% | -47.2% | 57.3% | 5.1 |
-| gasoline | mean reversion, walk-forward choice | 2011-2017 | -0.14 | -0.09 | -0.38 | -1.0% | 7.4% | -35.7% | 49.7% | 5.0 |
-| gasoline | mean reversion, walk-forward choice | 2018-2024 | -0.21 | -0.16 | -0.50 | -2.1% | 10.2% | -36.5% | 65.7% | 5.3 |
-| gasoline | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.14 | -0.09 | -0.53 | -1.2% | 8.4% | -46.3% | 57.4% | 5.1 |
-| gasoline | buy and hold the spread | all | 0.85 | 0.85 | 2.99 | 24.4% | 28.8% | -16.5% |  |  |
-| gasoline | buy and hold the spread | 2011-2017 | 1.02 | 1.02 | 2.50 | 27.7% | 27.2% | -12.4% |  |  |
-| gasoline | buy and hold the spread | 2018-2024 | 0.69 | 0.69 | 1.74 | 21.0% | 30.4% | -15.7% |  |  |
-| heating_oil | mean reversion (L=60, k=2, deseasonalized) | all | 0.15 | 0.20 | 0.80 | 1.6% | 10.3% | -50.9% | 48.7% | 3.8 |
-| heating_oil | mean reversion (L=60, k=2, deseasonalized) | 1992-2004 | 0.93 | 0.98 | 2.75 | 8.1% | 8.7% | -13.9% | 48.0% | 4.4 |
-| heating_oil | mean reversion (L=60, k=2, deseasonalized) | 2005-2014 | -0.18 | -0.12 | -0.56 | -1.5% | 8.2% | -42.9% | 49.3% | 3.6 |
-| heating_oil | mean reversion (L=60, k=2, deseasonalized) | 2015-2024 | -0.13 | -0.10 | -0.38 | -1.7% | 13.4% | -37.3% | 48.7% | 3.5 |
-| heating_oil | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | 0.15 | 0.19 | 0.76 | 1.5% | 10.4% | -51.7% | 48.9% | 3.8 |
-| heating_oil | seasonal rule | all | -0.16 | -0.10 | -0.87 | -2.2% | 13.7% | -55.1% | 100.0% | 4.9 |
-| heating_oil | seasonal rule | 1992-2004 | -0.08 | -0.02 | -0.24 | -1.1% | 14.4% | -30.2% | 100.0% | 4.9 |
-| heating_oil | seasonal rule | 2005-2014 | -0.39 | -0.32 | -1.27 | -4.3% | 11.1% | -47.4% | 100.0% | 4.6 |
-| heating_oil | seasonal rule | 2015-2024 | -0.07 | -0.02 | -0.21 | -1.1% | 15.3% | -35.3% | 100.0% | 5.5 |
-| heating_oil | seasonal rule | all, without Mar-May 2020 | -0.19 | -0.13 | -0.99 | -2.5% | 13.6% | -57.9% | 100.0% | 5.0 |
-| heating_oil | mean reversion, walk-forward choice | all | -0.05 | 0.00 | -0.23 | -0.5% | 11.7% | -58.6% | 57.2% | 4.5 |
-| heating_oil | mean reversion, walk-forward choice | 1992-2004 | 0.48 | 0.52 | 1.37 | 4.4% | 9.0% | -20.0% | 42.3% | 3.6 |
-| heating_oil | mean reversion, walk-forward choice | 2005-2014 | -0.21 | -0.14 | -0.68 | -2.2% | 10.5% | -37.3% | 66.1% | 5.9 |
-| heating_oil | mean reversion, walk-forward choice | 2015-2024 | -0.19 | -0.15 | -0.55 | -2.8% | 14.5% | -40.0% | 60.3% | 3.9 |
-| heating_oil | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.06 | -0.01 | -0.29 | -0.7% | 11.6% | -59.9% | 56.9% | 4.5 |
-| heating_oil | buy and hold the spread | all | 0.33 | 0.33 | 1.78 | 9.5% | 28.5% | -23.6% |  |  |
-| heating_oil | buy and hold the spread | 1992-2004 | 0.11 | 0.11 | 0.32 | 2.9% | 26.2% | -23.1% |  |  |
-| heating_oil | buy and hold the spread | 2005-2014 | 0.16 | 0.16 | 0.51 | 3.4% | 21.3% | -23.1% |  |  |
-| heating_oil | buy and hold the spread | 2015-2024 | 0.62 | 0.62 | 1.93 | 22.7% | 36.3% | -16.0% |  |  |
-| 321 | mean reversion (L=60, k=2, deseasonalized) | all | 0.03 | 0.08 | 0.11 | 0.3% | 8.4% | -38.2% | 47.5% | 3.7 |
-| 321 | mean reversion (L=60, k=2, deseasonalized) | 2011-2017 | -0.38 | -0.33 | -0.79 | -3.4% | 9.0% | -36.3% | 50.7% | 3.9 |
-| 321 | mean reversion (L=60, k=2, deseasonalized) | 2018-2024 | 0.57 | 0.61 | 1.40 | 4.4% | 7.8% | -20.1% | 44.0% | 3.7 |
-| 321 | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | 0.02 | 0.07 | 0.07 | 0.2% | 8.2% | -39.3% | 47.6% | 3.6 |
-| 321 | seasonal rule | all | -0.17 | -0.11 | -0.57 | -2.0% | 11.9% | -48.7% | 100.0% | 4.2 |
-| 321 | seasonal rule | 2011-2017 | -0.76 | -0.70 | -1.72 | -8.6% | 11.3% | -45.8% | 100.0% | 3.6 |
-| 321 | seasonal rule | 2018-2024 | 0.44 | 0.49 | 1.08 | 5.4% | 12.4% | -25.1% | 100.0% | 5.0 |
-| 321 | seasonal rule | all, without Mar-May 2020 | -0.12 | -0.06 | -0.39 | -1.3% | 11.0% | -48.0% | 100.0% | 4.3 |
-| 321 | mean reversion, walk-forward choice | all | -0.55 | -0.51 | -1.77 | -6.1% | 11.0% | -64.3% | 61.3% | 3.7 |
-| 321 | mean reversion, walk-forward choice | 2011-2017 | -0.67 | -0.63 | -1.52 | -7.5% | 11.1% | -43.5% | 67.3% | 3.0 |
-| 321 | mean reversion, walk-forward choice | 2018-2024 | -0.43 | -0.39 | -0.98 | -4.7% | 10.9% | -40.5% | 54.6% | 4.5 |
-| 321 | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.56 | -0.52 | -1.77 | -5.9% | 10.6% | -64.5% | 61.4% | 3.8 |
-| 321 | buy and hold the spread | all | 0.90 | 0.90 | 3.19 | 22.9% | 25.5% | -14.1% |  |  |
-| 321 | buy and hold the spread | 2011-2017 | 1.10 | 1.10 | 2.71 | 24.8% | 22.5% | -14.5% |  |  |
-| 321 | buy and hold the spread | 2018-2024 | 0.74 | 0.74 | 1.87 | 20.9% | 28.4% | -12.7% |  |  |
+| gasoline | mean reversion (L=60, k=2, deseasonalized) | all | 0.01 | 0.05 | 0.02 | 0.1% | 8.9% | -32.5% | 45.0% | 3.5 |
+| gasoline | mean reversion (L=60, k=2, deseasonalized) | 2011-2017 | -0.12 | -0.08 | -0.28 | -1.2% | 9.4% | -31.1% | 49.5% | 3.6 |
+| gasoline | mean reversion (L=60, k=2, deseasonalized) | 2018-2024 | 0.17 | 0.21 | 0.42 | 1.4% | 8.3% | -22.0% | 40.1% | 3.5 |
+| gasoline | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | 0.06 | 0.10 | 0.21 | 0.5% | 8.2% | -34.6% | 44.9% | 3.5 |
+| gasoline | seasonal rule | all | 0.21 | 0.26 | 0.79 | 2.7% | 12.7% | -28.2% | 100.0% | 2.6 |
+| gasoline | seasonal rule | 2011-2017 | -0.08 | -0.04 | -0.22 | -1.1% | 12.9% | -27.7% | 100.0% | 2.1 |
+| gasoline | seasonal rule | 2018-2024 | 0.56 | 0.60 | 1.43 | 6.9% | 12.4% | -21.5% | 100.0% | 3.3 |
+| gasoline | seasonal rule | all, without Mar-May 2020 | 0.32 | 0.37 | 1.20 | 3.8% | 11.6% | -30.5% | 100.0% | 2.7 |
+| gasoline | mean reversion, walk-forward choice | all | -0.23 | -0.18 | -0.81 | -2.1% | 9.4% | -49.1% | 60.0% | 4.1 |
+| gasoline | mean reversion, walk-forward choice | 2011-2017 | -0.33 | -0.29 | -0.86 | -2.8% | 8.4% | -32.8% | 57.3% | 3.1 |
+| gasoline | mean reversion, walk-forward choice | 2018-2024 | -0.13 | -0.08 | -0.33 | -1.4% | 10.4% | -32.2% | 63.0% | 5.2 |
+| gasoline | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.19 | -0.14 | -0.69 | -1.7% | 8.9% | -47.3% | 60.1% | 4.1 |
+| gasoline | buy and hold the spread | all | 0.74 | 0.74 | 2.75 | 20.5% | 27.9% | -15.7% |  |  |
+| gasoline | buy and hold the spread | 2011-2017 | 0.84 | 0.84 | 2.21 | 22.5% | 26.9% | -10.8% |  |  |
+| gasoline | buy and hold the spread | 2018-2024 | 0.63 | 0.63 | 1.67 | 18.4% | 28.9% | -15.1% |  |  |
+| heating_oil | mean reversion (L=60, k=2, deseasonalized) | all | 0.03 | 0.07 | 0.15 | 0.3% | 11.4% | -58.7% | 48.0% | 3.4 |
+| heating_oil | mean reversion (L=60, k=2, deseasonalized) | 1992-2004 | 0.53 | 0.58 | 1.84 | 5.0% | 9.4% | -19.7% | 47.4% | 3.4 |
+| heating_oil | mean reversion (L=60, k=2, deseasonalized) | 2005-2014 | -0.10 | -0.04 | -0.34 | -0.9% | 9.0% | -38.9% | 48.2% | 3.3 |
+| heating_oil | mean reversion (L=60, k=2, deseasonalized) | 2015-2024 | -0.30 | -0.27 | -0.90 | -4.7% | 15.5% | -43.3% | 48.7% | 3.4 |
+| heating_oil | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | 0.01 | 0.05 | 0.05 | 0.1% | 11.4% | -60.8% | 48.2% | 3.4 |
+| heating_oil | seasonal rule | all | -0.33 | -0.27 | -1.83 | -4.5% | 13.6% | -78.4% | 100.0% | 4.3 |
+| heating_oil | seasonal rule | 1992-2004 | 0.01 | 0.07 | 0.02 | 0.1% | 13.1% | -37.2% | 100.0% | 3.6 |
+| heating_oil | seasonal rule | 2005-2014 | -0.50 | -0.42 | -1.62 | -5.8% | 11.7% | -49.3% | 100.0% | 4.4 |
+| heating_oil | seasonal rule | 2015-2024 | -0.58 | -0.52 | -1.69 | -9.2% | 16.0% | -50.2% | 100.0% | 5.5 |
+| heating_oil | seasonal rule | all, without Mar-May 2020 | -0.37 | -0.31 | -2.05 | -5.0% | 13.5% | -80.9% | 100.0% | 4.4 |
+| heating_oil | mean reversion, walk-forward choice | all | -0.28 | -0.24 | -1.46 | -3.6% | 13.0% | -69.8% | 60.0% | 3.8 |
+| heating_oil | mean reversion, walk-forward choice | 1992-2004 | -0.11 | -0.07 | -0.33 | -1.2% | 11.6% | -27.0% | 54.7% | 2.5 |
+| heating_oil | mean reversion, walk-forward choice | 2005-2014 | -0.16 | -0.09 | -0.49 | -1.5% | 9.3% | -39.9% | 63.6% | 4.4 |
+| heating_oil | mean reversion, walk-forward choice | 2015-2024 | -0.51 | -0.47 | -1.47 | -8.7% | 17.1% | -49.0% | 62.3% | 4.6 |
+| heating_oil | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.30 | -0.25 | -1.52 | -3.8% | 12.9% | -71.0% | 59.7% | 3.8 |
+| heating_oil | buy and hold the spread | all | 0.29 | 0.29 | 1.60 | 7.7% | 26.6% | -23.7% |  |  |
+| heating_oil | buy and hold the spread | 1992-2004 | 0.16 | 0.16 | 0.53 | 3.7% | 23.6% | -26.4% |  |  |
+| heating_oil | buy and hold the spread | 2005-2014 | 0.11 | 0.11 | 0.36 | 2.2% | 19.7% | -29.9% |  |  |
+| heating_oil | buy and hold the spread | 2015-2024 | 0.53 | 0.53 | 1.62 | 18.9% | 35.5% | -14.6% |  |  |
+| 321 | mean reversion (L=60, k=2, deseasonalized) | all | -0.09 | -0.04 | -0.30 | -0.9% | 10.0% | -38.0% | 47.6% | 3.7 |
+| 321 | mean reversion (L=60, k=2, deseasonalized) | 2011-2017 | -0.16 | -0.11 | -0.36 | -1.5% | 9.6% | -29.1% | 50.9% | 3.9 |
+| 321 | mean reversion (L=60, k=2, deseasonalized) | 2018-2024 | -0.02 | 0.02 | -0.05 | -0.2% | 10.5% | -33.3% | 44.0% | 3.7 |
+| 321 | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | -0.09 | -0.04 | -0.28 | -0.8% | 9.7% | -38.3% | 47.7% | 3.6 |
+| 321 | seasonal rule | all | -0.22 | -0.16 | -0.80 | -2.8% | 12.5% | -52.8% | 100.0% | 4.1 |
+| 321 | seasonal rule | 2011-2017 | -0.77 | -0.71 | -1.89 | -8.7% | 11.3% | -48.6% | 100.0% | 3.6 |
+| 321 | seasonal rule | 2018-2024 | 0.28 | 0.34 | 0.72 | 3.8% | 13.6% | -27.2% | 100.0% | 4.9 |
+| 321 | seasonal rule | all, without Mar-May 2020 | -0.12 | -0.06 | -0.43 | -1.4% | 11.2% | -49.5% | 100.0% | 4.2 |
+| 321 | mean reversion, walk-forward choice | all | -0.37 | -0.32 | -1.27 | -4.5% | 12.2% | -52.7% | 60.1% | 3.5 |
+| 321 | mean reversion, walk-forward choice | 2011-2017 | -0.40 | -0.36 | -1.01 | -4.8% | 11.8% | -36.3% | 67.3% | 3.0 |
+| 321 | mean reversion, walk-forward choice | 2018-2024 | -0.33 | -0.29 | -0.79 | -4.1% | 12.6% | -35.6% | 52.1% | 4.1 |
+| 321 | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.36 | -0.31 | -1.21 | -4.1% | 11.4% | -52.4% | 60.2% | 3.6 |
+| 321 | buy and hold the spread | all | 0.78 | 0.78 | 2.90 | 18.9% | 24.2% | -12.8% |  |  |
+| 321 | buy and hold the spread | 2011-2017 | 0.87 | 0.87 | 2.32 | 18.9% | 21.7% | -11.7% |  |  |
+| 321 | buy and hold the spread | 2018-2024 | 0.71 | 0.71 | 1.82 | 19.0% | 26.7% | -11.6% |  |  |
 
 ## Trading: alpha against buy and hold, long and short legs
 
 | Spread | Strategy | alpha/yr | t | beta | long | short | SR long legs | SR short legs |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| gasoline | mean reversion (L=60, k=2, deseasonalized) | -0.0% | -0.01 | -0.04 | 22.6% | 22.5% | 0.34 | -0.36 |
-| gasoline | seasonal rule | -1.2% | -0.35 | 0.04 | 60.2% | 39.8% | 0.59 | -0.60 |
-| gasoline | mean reversion, walk-forward choice | -0.3% | -0.12 | -0.05 | 26.9% | 30.4% | 0.35 | -0.40 |
-| heating_oil | mean reversion (L=60, k=2, deseasonalized) | 3.2% | 1.85 | -0.17 | 20.1% | 28.5% | 0.60 | -0.05 |
-| heating_oil | seasonal rule | -0.7% | -0.28 | -0.17 | 49.1% | 50.9% | 0.21 | -0.27 |
-| heating_oil | mean reversion, walk-forward choice | 1.2% | 0.60 | -0.21 | 22.9% | 34.3% | 0.17 | -0.08 |
-| 321 | mean reversion (L=60, k=2, deseasonalized) | 2.0% | 0.82 | -0.07 | 23.5% | 24.1% | 0.67 | -0.35 |
-| 321 | seasonal rule | -3.6% | -1.08 | 0.07 | 58.7% | 41.3% | 0.52 | -0.75 |
-| 321 | mean reversion, walk-forward choice | -3.1% | -1.02 | -0.13 | 26.8% | 34.5% | 0.30 | -0.78 |
+| gasoline | mean reversion (L=60, k=2, deseasonalized) | 1.1% | 0.41 | -0.05 | 22.6% | 22.4% | 0.41 | -0.25 |
+| gasoline | seasonal rule | 1.3% | 0.38 | 0.07 | 60.2% | 39.8% | 0.63 | -0.36 |
+| gasoline | mean reversion, walk-forward choice | -1.1% | -0.39 | -0.05 | 30.4% | 29.5% | 0.28 | -0.44 |
+| heating_oil | mean reversion (L=60, k=2, deseasonalized) | 1.9% | 1.12 | -0.21 | 20.2% | 27.8% | 0.39 | -0.09 |
+| heating_oil | seasonal rule | -3.1% | -1.40 | -0.18 | 49.1% | 50.9% | 0.07 | -0.36 |
+| heating_oil | mean reversion, walk-forward choice | -1.8% | -0.90 | -0.25 | 29.0% | 31.0% | 0.03 | -0.27 |
+| 321 | mean reversion (L=60, k=2, deseasonalized) | 1.3% | 0.50 | -0.12 | 23.5% | 24.1% | 0.66 | -0.45 |
+| 321 | seasonal rule | -4.4% | -1.31 | 0.09 | 58.7% | 41.3% | 0.41 | -0.75 |
+| 321 | mean reversion, walk-forward choice | -1.7% | -0.53 | -0.14 | 26.5% | 33.6% | 0.26 | -0.55 |
 
 ## Trading: rule grid
 
 | Spread | lookback | entry | deseasonalized | SR net | SR gross | trades/yr |
 |---|---:|---:|---:|---:|---:|---:|
-| gasoline | 20 | 1.0 | False | -0.03 | 0.06 | 12.7 |
-| gasoline | 20 | 1.0 | True | -0.09 | 0.01 | 13.3 |
-| gasoline | 20 | 1.5 | False | 0.14 | 0.21 | 9.4 |
-| gasoline | 20 | 1.5 | True | 0.23 | 0.31 | 10.5 |
-| gasoline | 20 | 2.0 | False | 0.42 | 0.48 | 7.3 |
-| gasoline | 20 | 2.0 | True | 0.28 | 0.35 | 6.4 |
-| gasoline | 60 | 1.0 | False | 0.07 | 0.12 | 5.5 |
-| gasoline | 60 | 1.0 | True | -0.07 | -0.02 | 6.4 |
-| gasoline | 60 | 1.5 | False | 0.22 | 0.27 | 4.5 |
-| gasoline | 60 | 1.5 | True | 0.03 | 0.08 | 5.2 |
-| gasoline | 60 | 2.0 | False | 0.21 | 0.25 | 3.3 |
-| gasoline | 60 | 2.0 | True | -0.13 | -0.09 | 3.5 |
-| gasoline | 120 | 1.0 | False | -0.03 | 0.01 | 3.5 |
-| gasoline | 120 | 1.0 | True | 0.06 | 0.11 | 4.2 |
-| gasoline | 120 | 1.5 | False | 0.09 | 0.14 | 2.7 |
-| gasoline | 120 | 1.5 | True | -0.03 | 0.01 | 3.0 |
-| gasoline | 120 | 2.0 | False | 0.03 | 0.07 | 2.3 |
-| gasoline | 120 | 2.0 | True | 0.12 | 0.15 | 2.1 |
-| gasoline | 250 | 1.0 | False | -0.13 | -0.09 | 2.2 |
-| gasoline | 250 | 1.0 | True | 0.23 | 0.27 | 2.8 |
-| gasoline | 250 | 1.5 | False | -0.02 | 0.02 | 1.7 |
-| gasoline | 250 | 1.5 | True | 0.31 | 0.35 | 1.7 |
-| gasoline | 250 | 2.0 | False | -0.11 | -0.08 | 0.8 |
-| gasoline | 250 | 2.0 | True | 0.02 | 0.04 | 1.0 |
-| heating_oil | 20 | 1.0 | False | -0.15 | -0.05 | 12.8 |
-| heating_oil | 20 | 1.0 | True | -0.11 | -0.01 | 12.7 |
-| heating_oil | 20 | 1.5 | False | -0.06 | 0.03 | 10.0 |
-| heating_oil | 20 | 1.5 | True | -0.01 | 0.07 | 9.7 |
-| heating_oil | 20 | 2.0 | False | 0.15 | 0.22 | 6.6 |
-| heating_oil | 20 | 2.0 | True | 0.04 | 0.10 | 6.2 |
-| heating_oil | 60 | 1.0 | False | -0.01 | 0.05 | 6.2 |
-| heating_oil | 60 | 1.0 | True | -0.09 | -0.03 | 5.8 |
-| heating_oil | 60 | 1.5 | False | 0.04 | 0.09 | 4.6 |
-| heating_oil | 60 | 1.5 | True | 0.08 | 0.13 | 5.0 |
-| heating_oil | 60 | 2.0 | False | 0.15 | 0.19 | 3.5 |
-| heating_oil | 60 | 2.0 | True | 0.15 | 0.20 | 3.8 |
-| heating_oil | 120 | 1.0 | False | 0.04 | 0.08 | 3.8 |
-| heating_oil | 120 | 1.0 | True | 0.12 | 0.17 | 4.2 |
-| heating_oil | 120 | 1.5 | False | 0.08 | 0.12 | 3.0 |
-| heating_oil | 120 | 1.5 | True | 0.17 | 0.22 | 3.2 |
-| heating_oil | 120 | 2.0 | False | 0.05 | 0.08 | 2.0 |
-| heating_oil | 120 | 2.0 | True | 0.23 | 0.27 | 2.4 |
-| heating_oil | 250 | 1.0 | False | 0.12 | 0.16 | 2.6 |
-| heating_oil | 250 | 1.0 | True | 0.14 | 0.19 | 2.7 |
-| heating_oil | 250 | 1.5 | False | -0.05 | -0.02 | 1.5 |
-| heating_oil | 250 | 1.5 | True | 0.06 | 0.10 | 1.8 |
-| heating_oil | 250 | 2.0 | False | -0.09 | -0.07 | 1.0 |
-| heating_oil | 250 | 2.0 | True | -0.03 | -0.01 | 1.3 |
-| 321 | 20 | 1.0 | False | -0.08 | 0.02 | 13.2 |
-| 321 | 20 | 1.0 | True | -0.16 | -0.06 | 12.9 |
-| 321 | 20 | 1.5 | False | -0.12 | -0.03 | 10.0 |
-| 321 | 20 | 1.5 | True | -0.05 | 0.04 | 10.2 |
-| 321 | 20 | 2.0 | False | 0.07 | 0.14 | 6.8 |
-| 321 | 20 | 2.0 | True | 0.30 | 0.37 | 6.7 |
-| 321 | 60 | 1.0 | False | 0.05 | 0.11 | 6.1 |
-| 321 | 60 | 1.0 | True | 0.02 | 0.09 | 6.4 |
-| 321 | 60 | 1.5 | False | 0.12 | 0.17 | 5.2 |
-| 321 | 60 | 1.5 | True | -0.06 | 0.00 | 4.8 |
-| 321 | 60 | 2.0 | False | 0.06 | 0.11 | 3.3 |
-| 321 | 60 | 2.0 | True | 0.03 | 0.08 | 3.7 |
-| 321 | 120 | 1.0 | False | -0.08 | -0.03 | 4.2 |
-| 321 | 120 | 1.0 | True | 0.10 | 0.15 | 3.7 |
-| 321 | 120 | 1.5 | False | -0.13 | -0.09 | 2.7 |
-| 321 | 120 | 1.5 | True | 0.10 | 0.14 | 2.8 |
-| 321 | 120 | 2.0 | False | 0.10 | 0.14 | 2.2 |
-| 321 | 120 | 2.0 | True | 0.03 | 0.07 | 1.8 |
-| 321 | 250 | 1.0 | False | -0.24 | -0.19 | 2.7 |
+| gasoline | 20 | 1.0 | False | -0.02 | 0.06 | 12.6 |
+| gasoline | 20 | 1.0 | True | -0.04 | 0.05 | 13.2 |
+| gasoline | 20 | 1.5 | False | 0.10 | 0.18 | 9.3 |
+| gasoline | 20 | 1.5 | True | 0.18 | 0.26 | 10.5 |
+| gasoline | 20 | 2.0 | False | 0.38 | 0.45 | 7.2 |
+| gasoline | 20 | 2.0 | True | 0.14 | 0.20 | 6.3 |
+| gasoline | 60 | 1.0 | False | 0.03 | 0.08 | 5.5 |
+| gasoline | 60 | 1.0 | True | 0.09 | 0.15 | 6.3 |
+| gasoline | 60 | 1.5 | False | 0.15 | 0.20 | 4.5 |
+| gasoline | 60 | 1.5 | True | 0.09 | 0.14 | 5.1 |
+| gasoline | 60 | 2.0 | False | 0.06 | 0.10 | 3.2 |
+| gasoline | 60 | 2.0 | True | 0.01 | 0.05 | 3.5 |
+| gasoline | 120 | 1.0 | False | 0.02 | 0.06 | 3.5 |
+| gasoline | 120 | 1.0 | True | 0.14 | 0.19 | 4.1 |
+| gasoline | 120 | 1.5 | False | 0.15 | 0.19 | 2.6 |
+| gasoline | 120 | 1.5 | True | 0.08 | 0.12 | 3.0 |
+| gasoline | 120 | 2.0 | False | 0.18 | 0.22 | 2.3 |
+| gasoline | 120 | 2.0 | True | 0.14 | 0.18 | 2.1 |
+| gasoline | 250 | 1.0 | False | 0.11 | 0.15 | 2.2 |
+| gasoline | 250 | 1.0 | True | 0.15 | 0.19 | 2.8 |
+| gasoline | 250 | 1.5 | False | 0.18 | 0.22 | 1.7 |
+| gasoline | 250 | 1.5 | True | 0.30 | 0.33 | 1.7 |
+| gasoline | 250 | 2.0 | False | -0.05 | -0.03 | 0.8 |
+| gasoline | 250 | 2.0 | True | 0.07 | 0.09 | 1.0 |
+| heating_oil | 20 | 1.0 | False | -0.14 | -0.03 | 11.4 |
+| heating_oil | 20 | 1.0 | True | -0.09 | 0.01 | 11.3 |
+| heating_oil | 20 | 1.5 | False | -0.08 | 0.00 | 8.8 |
+| heating_oil | 20 | 1.5 | True | 0.01 | 0.10 | 8.6 |
+| heating_oil | 20 | 2.0 | False | 0.08 | 0.15 | 5.8 |
+| heating_oil | 20 | 2.0 | True | 0.04 | 0.11 | 5.5 |
+| heating_oil | 60 | 1.0 | False | -0.14 | -0.07 | 5.5 |
+| heating_oil | 60 | 1.0 | True | -0.24 | -0.18 | 5.2 |
+| heating_oil | 60 | 1.5 | False | -0.10 | -0.05 | 4.1 |
+| heating_oil | 60 | 1.5 | True | -0.07 | -0.02 | 4.4 |
+| heating_oil | 60 | 2.0 | False | -0.03 | 0.01 | 3.1 |
+| heating_oil | 60 | 2.0 | True | 0.03 | 0.07 | 3.4 |
+| heating_oil | 120 | 1.0 | False | -0.09 | -0.04 | 3.4 |
+| heating_oil | 120 | 1.0 | True | -0.11 | -0.06 | 3.7 |
+| heating_oil | 120 | 1.5 | False | -0.06 | -0.01 | 2.7 |
+| heating_oil | 120 | 1.5 | True | -0.05 | -0.00 | 2.8 |
+| heating_oil | 120 | 2.0 | False | -0.14 | -0.10 | 1.8 |
+| heating_oil | 120 | 2.0 | True | 0.05 | 0.08 | 2.1 |
+| heating_oil | 250 | 1.0 | False | -0.14 | -0.10 | 2.3 |
+| heating_oil | 250 | 1.0 | True | -0.16 | -0.12 | 2.4 |
+| heating_oil | 250 | 1.5 | False | -0.22 | -0.19 | 1.4 |
+| heating_oil | 250 | 1.5 | True | -0.17 | -0.14 | 1.5 |
+| heating_oil | 250 | 2.0 | False | -0.26 | -0.23 | 0.9 |
+| heating_oil | 250 | 2.0 | True | -0.20 | -0.17 | 1.1 |
+| 321 | 20 | 1.0 | False | 0.04 | 0.15 | 13.1 |
+| 321 | 20 | 1.0 | True | 0.10 | 0.21 | 12.8 |
+| 321 | 20 | 1.5 | False | 0.11 | 0.20 | 9.9 |
+| 321 | 20 | 1.5 | True | 0.19 | 0.29 | 10.2 |
+| 321 | 20 | 2.0 | False | 0.19 | 0.26 | 6.8 |
+| 321 | 20 | 2.0 | True | 0.41 | 0.48 | 6.6 |
+| 321 | 60 | 1.0 | False | -0.03 | 0.03 | 6.1 |
+| 321 | 60 | 1.0 | True | -0.11 | -0.04 | 6.3 |
+| 321 | 60 | 1.5 | False | 0.08 | 0.14 | 5.2 |
+| 321 | 60 | 1.5 | True | -0.12 | -0.07 | 4.7 |
+| 321 | 60 | 2.0 | False | -0.08 | -0.03 | 3.3 |
+| 321 | 60 | 2.0 | True | -0.09 | -0.04 | 3.7 |
+| 321 | 120 | 1.0 | False | -0.08 | -0.02 | 4.1 |
+| 321 | 120 | 1.0 | True | -0.02 | 0.03 | 3.7 |
+| 321 | 120 | 1.5 | False | -0.15 | -0.11 | 2.6 |
+| 321 | 120 | 1.5 | True | -0.03 | 0.01 | 2.8 |
+| 321 | 120 | 2.0 | False | 0.03 | 0.07 | 2.2 |
+| 321 | 120 | 2.0 | True | -0.18 | -0.15 | 1.8 |
+| 321 | 250 | 1.0 | False | -0.11 | -0.07 | 2.6 |
 | 321 | 250 | 1.0 | True | -0.18 | -0.14 | 2.2 |
-| 321 | 250 | 1.5 | False | -0.25 | -0.22 | 1.7 |
-| 321 | 250 | 1.5 | True | -0.02 | 0.01 | 1.6 |
-| 321 | 250 | 2.0 | False | -0.34 | -0.32 | 1.0 |
-| 321 | 250 | 2.0 | True | 0.04 | 0.06 | 1.2 |
+| 321 | 250 | 1.5 | False | -0.09 | -0.05 | 1.7 |
+| 321 | 250 | 1.5 | True | 0.01 | 0.05 | 1.6 |
+| 321 | 250 | 2.0 | False | -0.26 | -0.23 | 1.0 |
+| 321 | 250 | 2.0 | True | 0.09 | 0.12 | 1.2 |
 
 ## Trading: cost sensitivity (main rule)
 
 | Spread | bp per leg | SR net |
 |---|---:|---:|
-| gasoline | 0 | -0.09 |
-| gasoline | 2 | -0.13 |
-| gasoline | 5 | -0.19 |
-| gasoline | 10 | -0.28 |
-| heating_oil | 0 | 0.20 |
-| heating_oil | 2 | 0.15 |
-| heating_oil | 5 | 0.09 |
-| heating_oil | 10 | -0.03 |
-| 321 | 0 | 0.08 |
-| 321 | 2 | 0.03 |
-| 321 | 5 | -0.04 |
-| 321 | 10 | -0.16 |
+| gasoline | 0 | 0.05 |
+| gasoline | 2 | 0.01 |
+| gasoline | 5 | -0.05 |
+| gasoline | 10 | -0.15 |
+| heating_oil | 0 | 0.07 |
+| heating_oil | 2 | 0.03 |
+| heating_oil | 5 | -0.04 |
+| heating_oil | 10 | -0.15 |
+| 321 | 0 | -0.04 |
+| 321 | 2 | -0.09 |
+| 321 | 5 | -0.16 |
+| 321 | 10 | -0.27 |

@@ -2,7 +2,7 @@
 
 The short version is in [README.md](README.md). This file holds the full write-up.
 
-Contents: [Part 1. ORLEN's refining margin, nowcast from public prices](#part-1-orlens-refining-margin-nowcast-from-public-prices) · [Part 2. Crack spreads as a trade and as a forecast](#part-2-crack-spreads-as-a-trade-and-as-a-forecast) · [What the literature says, and what is left open](#what-the-literature-says-and-what-is-left-open) · [Data](#data) · [Design](#design) · [Results](#results) · [The soybean crush](#the-soybean-crush) · [What this means for a portfolio manager (both parts)](#what-this-means-for-a-portfolio-manager-both-parts) · [Limitations](#limitations) · [Usage](#usage) · [References](#references)
+Contents: [Part 1. ORLEN's refining margin, nowcast from public prices](#part-1-orlens-refining-margin-nowcast-from-public-prices) · [Part 2. Crack spreads as a trade and as a forecast](#part-2-crack-spreads-as-a-trade-and-as-a-forecast) · [What the literature says, and what is left open](#what-the-literature-says-and-what-is-left-open) · [Data](#data) · [Design](#design) · [Results](#results) · [The soybean crush](#the-soybean-crush) · [What this means for a portfolio manager (both parts)](#what-this-means-for-a-portfolio-manager-both-parts) · [Limitations](#limitations) · [Corrections](#corrections) · [Usage](#usage) · [References](#references)
 
 A refiner buys crude oil and sells gasoline and diesel; the difference is its margin. This repository studies that
 margin from two sides:
@@ -135,13 +135,14 @@ The data are daily NYMEX futures for WTI, RBOB gasoline and heating oil/ULSD:
   only looks non-stationary because of the 2011-2014 WTI discount. Against Brent it is stationary over 2005-2014,
   with a half-life of 5 weeks.
 - **The gasoline crack's ±$6/bbl seasonal swing is not tradable with futures.** It is in the quoted front-month
-  spread, but the futures curve prices it. A seasonal rule earns nothing (net Sharpe ratio -0.01 to -0.17).
-- **Mean reversion worked for the heating oil crack in 1992-2004 and stopped after.** The z-score rule had a net
-  Sharpe ratio of 0.93 (t = 2.8) in 1992-2004. That is the period of the original studies (Girma and Paulson 1999).
-  It was -0.18 and -0.13 in the two decades after. For gasoline and the 3-2-1, the median rule in a grid of 24 is at
-  zero, and choosing the rule walk-forward makes it worse.
-- **Holding the crack long is what paid.** The long 3-2-1 crack earned about $17/bbl a year with a Sharpe ratio of
-  0.90 in 2011-2024. 92% of that was roll yield: products were more backwardated than crude, and crude was often in
+  spread, but the futures curve prices it. A seasonal rule earns nothing reliable: its net Sharpe ratio is 0.21
+  (t = 0.8) for gasoline and negative for the other two.
+- **Mean reversion earned little in the heating oil crack in 1992-2004 and nothing since.** The z-score rule had a net
+  Sharpe ratio of 0.53 (t = 1.8) in 1992-2004. That is the period of the original studies (Girma and Paulson 1999).
+  It was -0.10 and -0.30 in the two decades after. For gasoline and the 3-2-1, the median rule in a grid of 24 is
+  close to zero, and choosing the rule walk-forward makes it worse.
+- **Holding the crack long is what paid.** The long 3-2-1 crack earned about $14/bbl a year with a Sharpe ratio of
+  0.78 in 2011-2024. 91% of that was roll yield: products were more backwardated than crude, and crude was often in
   contango.
 - **Product spreads do not forecast WTI.** Out of sample, at 1 to 24 months, every spread model is worse than the
   no-change forecast (mean squared forecast error 2-30% higher). When the heating oil crack is wide, it is diesel
@@ -185,18 +186,21 @@ chosen and every forecast made out of sample, costs included.
 
 ## Data
 
-**Spread levels.** The EIA's daily series of the nearest NYMEX contract ("contract 1"):
+**Spread levels.** The EIA's daily series of the nearest NYMEX contract ("contract 1"). The next one ("contract 2")
+is used only on roll days:
 
 | Series | EIA id | Sample |
 |---|---|---|
 | WTI crude | RCLC1 | April 1983 to April 2024 |
 | Heating oil / ULSD | EER_EPD2F_PE1_Y35NY_DPG | 1980 to April 2024 |
 | RBOB gasoline | EER_EPMRR_PE1_Y35NY_DPG | October 2005 to April 2024 |
+| Contract 2 of the three | RCLC2, EER_EPD2F_PE2_Y35NY_DPG, EER_EPMRR_PE2_Y35NY_DPG | 1985, February 1994 and October 2005 to April 2024 |
 | WTI and Brent spot | RWTC, RBRTE | 1986 and 1987 on |
 
 The EIA stopped publishing futures prices on 5 April 2024, which ends the sample. EIA data are public domain, and
-the files are in `data/eia/` with checksums. They were obtained from a public GitHub repository that stores EIA
-exports (`matiasputkonen/oljymalli`, commit `cbfc672`). Spot checks against known settlements:
+the files are in `data/eia/` with checksums. Contract 2 was downloaded from the EIA, the others were obtained from a
+public GitHub repository that stores EIA exports (`matiasputkonen/oljymalli`, commit `cbfc672`) and equal the EIA's
+own files, checked on 25 December 2026. Spot checks against known settlements:
 - WTI $145.29 on 3 July 2008;
 - WTI -$37.63 on 20 April 2020;
 - RBOB $2.789/gal on 5 April 2024.
@@ -204,14 +208,32 @@ exports (`matiasputkonen/oljymalli`, commit `cbfc672`). Spot checks against know
 **P&L.** Roll-adjusted generic futures returns (Bloomberg CL1, XB1, HO1) from Artur Sepp's
 [TrendFollowingSystems](https://github.com/ArturSepp/TrendFollowingSystems), downloaded from a pinned commit with a
 SHA-256 check.
-- **Days without a roll.** The two sources agree: correlation 0.99 for RBOB and 1.00 for ULSD, with equal
-  cumulative changes.
-- **Roll days.** On those days the roll-adjusted return is the right P&L, and the jump in the contract-1 level is
-  not.
+- **Days without a roll.** The two sources agree: the P&L of a spread equals the change of the quoted spread, with a
+  median difference of one cent a barrel.
+- **Roll days.** The jump in the contract-1 level is not P&L, so the position needs the return of the new contract.
+  The file has none: on the first session after a contract expires it repeats the last price, in 420 of 423 WTI rolls
+  and in 96-98% of those of the products. Its other commodities have no such gap.
+- **The fill.** `data.py` computes the missing return from the EIA's settlements: contract 1 today over contract 2 the
+  session before, which are the same contract. On the 18 roll days on which both sources have a return, they agree to
+  about 0.1 percentage point. Where the EIA lacks one of the two prices, the day is left out of the P&L instead of
+  counting as zero (`results/returns_filled.csv`):
+
+| Leg | Roll days | No return in the file | Filled | Left out |
+|---|---:|---:|---:|---:|
+| WTI, from 1989 | 423 | 420 | 403 | 17 |
+| RBOB, from 2006 | 220 | 215 | 209 | 6 |
+| Heating oil / ULSD, from 1986 | 453 | 434 | 276 | 158 |
+
+- **Other gaps.** The file also repeats prices on 339 other days, nine in ten of them before 1994: WTI between the
+  expiry and the end of the month, heating oil early in the month. They are filled with the change of contract 1.
+- **Holidays.** The P&L has one row per futures session. A US holiday on which only Brent traded is none, and the
+  session after it counts.
 
 **Delivery-month mismatch.** WTI contract 1 rolls about a week before the product contracts. Between the WTI expiry
 (computed from the NYMEX rule and checked on known dates) and month end, contract 1 of crude is a month further out
-than the products. On those days (32% of days) the spread is flagged and trading signals are frozen.
+than the products. On those days (32% of days) the spread is flagged and trading signals are frozen. In eleven
+months NYMEX closed on one more day before the 25th and the contract expired a session earlier; `calendar.py` lists
+them.
 
 ## Design
 
@@ -298,11 +320,12 @@ Weekly data, ADF p-value (H0: unit root), KPSS p-value (H0: stationary), and AR(
 - **The earned returns.** What a long futures crack earned in those months shows no such pattern. It was positive
   in most months, the carry discussed next, including November and December, when the quoted spread is at its
   lowest.
-- **The futures curve prices the seasonality.** The seasonal rule loses or breaks even out of sample after costs:
+- **The futures curve prices the seasonality.** The seasonal rule earns nothing reliable out of sample after costs:
 
-| Seasonal rule, net Sharpe | Gasoline (2011-2024) | Heating oil (1992-2024) | 3-2-1 (2011-2024) |
+| Seasonal rule | Gasoline (2011-2024) | Heating oil (1992-2024) | 3-2-1 (2011-2024) |
 |---|---:|---:|---:|
-| All | -0.01 | -0.16 | -0.17 |
+| Net Sharpe | 0.21 | -0.33 | -0.22 |
+| t | 0.8 | -1.8 | -0.8 |
 
 ### 3. Holding the crack long earned carry
 
@@ -310,10 +333,10 @@ Long one spread unit, $/bbl per year (`results/carry.csv`):
 
 | Spread | Period | P&L | Change of the quoted spread | Roll yield | Sharpe (buy and hold) |
 |---|---|---:|---:|---:|---:|
-| Gasoline crack | 2011-2024 | 17.9 | 1.4 | 16.5 | 0.85 |
-| 3-2-1 crack | 2011-2024 | 17.1 | 1.3 | 15.8 | 0.90 |
-| Heating oil crack | 1992-2004 | 0.3 | 0.9 | -0.7 | 0.11 |
-| Heating oil crack | 2015-2024 | 16.7 | 0.6 | 16.1 | 0.62 |
+| Gasoline crack | 2011-2024 | 14.9 | 1.4 | 13.5 | 0.74 |
+| 3-2-1 crack | 2011-2024 | 13.9 | 1.3 | 12.7 | 0.78 |
+| Heating oil crack | 1992-2004 | 0.8 | 0.7 | 0.1 | 0.16 |
+| Heating oil crack | 2015-2024 | 14.1 | 0.6 | 13.5 | 0.53 |
 
 The quoted crack barely trended. On days without a roll, the futures P&L equals the change of the quoted spread.
 The difference accumulates on roll days, and it came from the shape of the curves:
@@ -323,7 +346,7 @@ The difference accumulates on roll days, and it came from the shape of the curve
 This is the theory-of-storage carry of Gorton, Hayashi and Rouwenhorst (2013), applied to a spread. It is also
 the biggest risk of the position, because a flattening of the product curves removes it.
 
-### 4. Mean reversion: profitable in the 1990s, not since
+### 4. Mean reversion: weak in 1992-2004, gone since
 
 ![Trading](results/trading.png)
 
@@ -331,26 +354,28 @@ the biggest risk of the position, because a flattening of the product curves rem
 
 | Spread | Period | Net Sharpe | t | Trades/year | Max drawdown at 10% vol |
 |---|---|---:|---:|---:|---:|
-| Heating oil crack | 1992-2004 | 0.93 | 2.8 | 4.5 | -13.9% |
-| Heating oil crack | 2005-2014 | -0.18 | -0.6 | 3.6 | -42.9% |
-| Heating oil crack | 2015-2024 | -0.13 | -0.4 | 3.5 | -37.3% |
-| Gasoline crack | 2011-2024 | -0.13 | -0.4 | 3.5 | -39.1% |
-| 3-2-1 crack | 2011-2017 | -0.38 | -0.8 | 3.9 | -36.3% |
-| 3-2-1 crack | 2018-2024 | 0.57 | 1.4 | 3.7 | -20.1% |
+| Heating oil crack | 1992-2004 | 0.53 | 1.8 | 3.4 | -19.7% |
+| Heating oil crack | 2005-2014 | -0.10 | -0.3 | 3.3 | -38.9% |
+| Heating oil crack | 2015-2024 | -0.30 | -0.9 | 3.4 | -43.3% |
+| Gasoline crack | 2011-2024 | 0.01 | 0.0 | 3.5 | -32.5% |
+| 3-2-1 crack | 2011-2017 | -0.16 | -0.4 | 3.9 | -29.1% |
+| 3-2-1 crack | 2018-2024 | -0.02 | -0.1 | 3.7 | -33.3% |
 
 ![Rule grid](results/trading_grid.png)
 
-- **The rule grid.** Across all 24 rules the median net Sharpe ratio is 0.05 for gasoline, 0.04 for heating oil
-  and 0.00 for the 3-2-1. Only 50-62% of the rules are above zero.
-- **Walk-forward choice is worse than a fixed rule.** Its net Sharpe ratio is -0.17, -0.05 and -0.56. The best
+- **The rule grid.** Across all 24 rules the median net Sharpe ratio is 0.10 for gasoline, -0.10 for heating oil
+  and -0.03 for the 3-2-1. No rule reaches more than 0.41.
+- **Walk-forward choice is worse than a fixed rule.** Its net Sharpe ratio is -0.23, -0.28 and -0.37. The best
   rule of the last five years is noise about the next one.
 - **Not the 2020 crash.** Dropping March-May 2020 changes nothing.
-- **Costs.** At zero cost the main rule's Sharpe ratio is -0.09 (gasoline), 0.20 (heating oil) and 0.08 (3-2-1).
-- **Little alpha.** Against buy and hold of the same spread, the heating oil rule has an alpha of 3.2% a year
-  (t = 1.8); the others have none.
+- **Costs.** At zero cost the main rule's Sharpe ratio is 0.05 (gasoline), 0.07 (heating oil) and -0.04 (3-2-1).
+- **No alpha.** Against buy and hold of the same spread, no rule has a significant alpha (t between 0.4 and 1.1).
+- **The roll days left out.** Heating oil has 158 of them, 86 before February 1994, when the EIA's contract 2 starts.
+  With 152 of the 158 taken from contract prices in pysystemtrade (outside this repository), the 1992-2004 Sharpe
+  ratio is 0.47 (t = 1.6).
 
-This is consistent with the 1990s evidence of Girma and Paulson (1999), which the 1992-2004 heating oil result
-reproduces, and with that edge having disappeared since.
+The 1992-2004 heating oil result has the sign of the 1990s evidence of Girma and Paulson (1999), but it is weak and not
+significant at 5%, and nothing of it is left since 2005.
 
 ### 5. Wide cracks close through product prices; they do not forecast crude
 
@@ -359,18 +384,18 @@ log spread (`results/adjustment.csv`):
 
 | Spread | Horizon | Crude | t | Product | t | Spread | t | Futures P&L t |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Heating oil | 1 month | 0.00 | -0.1 | -0.12 | -3.6 | -0.12 | -2.9 | -1.1 |
-| Heating oil | 6 months | -0.12 | -0.6 | -0.57 | -3.7 | -0.45 | -5.3 | -0.9 |
-| Gasoline | 1 month | 0.22 | 1.9 | 0.04 | 0.4 | -0.18 | -4.3 | -1.5 |
-| Gasoline | 6 months | 0.37 | 0.9 | -0.51 | -1.2 | -0.87 | -7.0 | -0.4 |
+| Heating oil | 1 month | 0.00 | -0.1 | -0.12 | -3.6 | -0.12 | -2.9 | -1.5 |
+| Heating oil | 6 months | -0.12 | -0.6 | -0.57 | -3.7 | -0.45 | -5.3 | -1.1 |
+| Gasoline | 1 month | 0.22 | 1.9 | 0.04 | 0.4 | -0.18 | -4.3 | -2.1 |
+| Gasoline | 6 months | 0.37 | 0.9 | -0.51 | -1.2 | -0.87 | -7.0 | -1.5 |
 
 - **Heating oil: diesel falls.** A wide heating oil crack closes because diesel falls. Crude does not move, as in
   Asche et al. (2003) and the review of Ederington et al. (2019).
 - **Gasoline: a weak hint of crude rising.** There is some sign of crude rising after wide gasoline cracks, the
   direction of the Verleger hypothesis, but it is weak (t = 1.9 at one month).
-- **The futures curve expects the convergence.** The quoted spread mean-reverts strongly (t = -3 to -7), but the
-  futures P&L of a spread position barely does (|t| ≤ 1.5 at every horizon). Deferred contracts already price the
-  convergence, so a position cannot earn it.
+- **The futures curve expects most of the convergence.** The quoted spread mean-reverts strongly (t = -3 to -7), the
+  futures P&L of a spread position far less: of ten slopes only gasoline at one month passes 5% (t = -2.1).
+  Deferred contracts already price most of the convergence, and the trading rules above do not earn the rest.
 
 **Forecasting WTI** (out of sample, `results/forecast_crude.csv`):
 - **Accuracy.** The mean squared forecast error relative to no change is between 1.02 and 1.30 for every model,
@@ -402,8 +427,8 @@ Simon (1999) and Mitchell (2010) are the benchmarks to compare with.
 1. **Treat a crack as a carry trade with event risk, not as a mean-reverting pair.** Its return came from the shape
    of the futures curves, and its risk comes from regime shifts: the WTI dislocation, the 2020 crash, the 2022
    diesel squeeze.
-2. **Systematic z-score mean reversion on cracks is no longer an edge.** It worked in the 1990s and has not since.
-   Visible mean reversion in the quoted spread is already in the futures curve.
+2. **Systematic z-score mean reversion on cracks is not an edge.** It was weak in 1992-2004 and has earned nothing
+   since. Visible mean reversion in the quoted spread is mostly in the futures curve already.
 3. **Measure the crack against the crude your refinery actually buys.** Against Brent the margin behaves far more
    regularly than against WTI.
 4. **Do not use crack spreads to call crude.** Wide margins close through product prices.
@@ -418,10 +443,31 @@ Simon (1999) and Mitchell (2010) are the benchmarks to compare with.
 - **Contract 1 only.** The spread uses contract 1 of each market, and the mismatch window is handled by freezing
   signals rather than by using matched delivery months. Contract-level data would allow same-month spreads and a
   direct measure of curve carry.
+- **Roll days left out.** Where the EIA lacks a price, a roll day has no P&L. This matters for the heating oil crack in
+  1992-2004, where 99 of 3254 sessions are missing.
+- **20 April 2020.** WTI settled at -$37.63. A roll-adjusted series cannot show that, so the file books the move of two
+  days, from $18.27 to $10.01, on 21 April.
 - **Stylized costs.** A crack traded as a single NYMEX spread instrument would cost less than three separate legs.
   Hurricane-related closures and the 2015 RBOB data error in the EIA series are not cleaned beyond the checks above.
 - **Nominal prices.** The forecasts use nominal WTI futures. Baumeister et al. forecast the real price, which
   matters at long horizons.
+
+## Corrections
+
+**25 December 2026.** Two errors in the P&L of the crack spreads are corrected. Roll days counted as zero returns,
+because the futures file has none on those days. And the first session after a day without an EIA price was left out:
+after US holidays on which Brent traded, and after gaps in the EIA series. The spread levels, the forecasts of crude
+and the ORLEN part were not affected.
+
+| Result | Before | Now |
+|---|---:|---:|
+| Long 3-2-1 crack, 2011-2024: $/bbl a year / Sharpe | 17.1 / 0.90 | 13.9 / 0.78 |
+| Heating oil mean reversion, 1992-2004: net Sharpe / t | 0.93 / 2.8 | 0.53 / 1.8 |
+| 3-2-1 mean reversion, 2018-2024: net Sharpe | 0.57 | -0.02 |
+| Gasoline seasonal rule, 2011-2024: net Sharpe | -0.01 | 0.21 |
+
+The earlier version called the 1992-2004 mean reversion an edge that had disappeared. After the correction it was
+never a significant one.
 
 ## Usage
 
@@ -438,8 +484,8 @@ pytest
 
 | Module | Contents |
 |---|---|
-| `data.py` | EIA prices with checksums, roll-adjusted returns, monthly averages |
-| `calendar.py` | WTI expiry rule and delivery-month mismatch |
+| `data.py` | EIA prices with checksums, roll-adjusted returns and the fill of their missing days, monthly averages |
+| `calendar.py` | WTI expiry rule, roll days and delivery-month mismatch |
 | `spreads.py` | spread definitions, unit roots, Johansen, half-lives, seasonal profile |
 | `strategy.py` | P&L, sizing, costs, z-score and seasonal rules, walk-forward choice |
 | `forecast.py` | Verleger forecasts, Pesaran-Timmermann, which leg adjusts |
@@ -490,6 +536,7 @@ pytest
   and Economic Statistics 10(4), 461-465.
 - Población J., Serna G. (2016), Is the refining margin stationary?, International Review of Economics and Finance
   44, 169-186.
+- Carver R., pysystemtrade (GitHub), contract prices used to check the roll-day returns.
 - Sepp A., TrendFollowingSystems (GitHub), source of the roll-adjusted futures returns.
 - Simon D. P. (1999), The soybean crush spread: empirical evidence and trading strategies, Journal of Futures
   Markets 19(3), 271-289.

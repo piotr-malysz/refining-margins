@@ -16,6 +16,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
+from .data import sessions
 from .spreads import WEIGHTS
 
 ANN = 252
@@ -35,21 +36,32 @@ class Rule:
 GRID = tuple(Rule(lb, k, d) for lb, k, d in product((20, 60, 120, 250), (1.0, 1.5, 2.0), (False, True)))
 
 
+def unit_pnl(spread: str, levels: pd.DataFrame, returns: pd.DataFrame, crude: str = "cl") -> pd.DataFrame:
+    """P&L and gross notional of one long spread unit in $ per barrel of crude, one row per futures session.
+
+    A leg without an EIA price on a day is carried at its last price, which only sets the notional: neither that day
+    nor the next one is lost. The sample ends on the last day on which every leg has a price."""
+    w = WEIGHTS[spread]
+    lv = levels[[crude if k == "cl" else k for k in w]].set_axis(list(w), axis=1)
+    lv = lv.reindex(sessions(levels, returns)).loc[: lv.dropna().index[-1]]
+    lv = lv[lv.index.isin(returns.index)]
+    # a negative or near-zero print of crude is replaced by the previous price for the notional
+    px = lv.assign(cl=lv.cl.where(lv.cl > 5.0)).ffill()
+    held = px.shift(1)
+    pnl = sum(w[k] * held[k] * returns[k].reindex(px.index) for k in w)
+    gross = sum(abs(w[k]) * held[k] for k in w)
+    return pd.DataFrame({"pnl": pnl, "gross": gross, "crude": px.cl})
+
+
 def leg_returns(spread: str, levels: pd.DataFrame, returns: pd.DataFrame, crude: str = "cl") -> pd.DataFrame:
     """Daily return of one long spread unit, and its gross notional, both per dollar of crude notional."""
-    w = WEIGHTS[spread]
-    idx = levels.index.intersection(returns.index)
-    lv = levels.loc[idx]
+    unit = unit_pnl(spread, levels, returns, crude)
     # capital per spread unit: the one-year average crude price, so a collapse of crude itself (April 2020) does not
-    # inflate percentage returns; a negative or near-zero print is replaced by the previous price for the notional
-    crude_px = lv[crude].where(lv[crude] > 5.0).ffill()
-    base = crude_px.rolling(250, min_periods=60).mean().shift(1)
-    px = {k: (crude_px if k == "cl" else lv[k]).shift(1) for k in w}
-    pnl = sum(w[k] * px[k] * returns.loc[idx, k] for k in w)
-    gross = sum(abs(w[k]) * px[k] for k in w)
-    ret = pnl / base
+    # inflate percentage returns
+    base = unit.crude.rolling(250, min_periods=60).mean().shift(1)
+    ret = unit.pnl / base
     sd = ret.ewm(halflife=20, min_periods=20).std().shift(1)
-    return pd.DataFrame({"ret": ret, "gross": gross / base, "sd": sd}).dropna()
+    return pd.DataFrame({"ret": ret, "gross": unit.gross / base, "sd": sd}).dropna()
 
 
 def seasonal_component(spread: pd.Series, min_years: int = 5) -> pd.Series:
