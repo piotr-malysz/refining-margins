@@ -135,8 +135,8 @@ The data are daily NYMEX futures for WTI, RBOB gasoline and heating oil/ULSD:
   only looks non-stationary because of the 2011-2014 WTI discount. Against Brent it is stationary over 2005-2014,
   with a half-life of 5 weeks.
 - **The gasoline crack's ±$6/bbl seasonal swing is not tradable with futures.** It is in the quoted front-month
-  spread, but the futures curve prices it. A seasonal rule earns nothing reliable: its net Sharpe ratio is 0.21
-  (t = 0.8) for gasoline and negative for the other two.
+  spread, but the futures curve prices it. A seasonal rule earns nothing reliable: its net Sharpe ratio is 0.14
+  (t = 0.5) for gasoline and negative for the other two.
 - **Mean reversion earned little in the heating oil crack in 1992-2004 and nothing since.** The z-score rule had a net
   Sharpe ratio of 0.53 (t = 1.8) in 1992-2004. That is the period of the original studies (Girma and Paulson 1999).
   It was -0.10 and -0.30 in the two decades after. For gasoline and the 3-2-1, the median rule in a grid of 24 is
@@ -263,7 +263,8 @@ Brent versions replace WTI with Brent spot.
     years.
   - The seasonal adjustment uses only complete earlier years.
 - **Seasonal rule.** Hold the spread in the direction of its average change in the coming calendar month, estimated
-  from earlier years.
+  from earlier years. The end of a month is frozen (see [Data](#data)), so a new position waits for the first session
+  after it.
 - **Benchmark.** Buy and hold the spread. The P&L of holding it is split into the change of the quoted spread and
   the roll yield.
 - **Evaluation samples.**
@@ -324,8 +325,8 @@ Weekly data, ADF p-value (H0: unit root), KPSS p-value (H0: stationary), and AR(
 
 | Seasonal rule | Gasoline (2011-2024) | Heating oil (1992-2024) | 3-2-1 (2011-2024) |
 |---|---:|---:|---:|
-| Net Sharpe | 0.21 | -0.33 | -0.22 |
-| t | 0.8 | -1.8 | -0.8 |
+| Net Sharpe | 0.14 | -0.24 | -0.15 |
+| t | 0.5 | -1.3 | -0.5 |
 
 ### 3. Holding the crack long earned carry
 
@@ -453,6 +454,11 @@ Simon (1999) and Mitchell (2010) are the benchmarks to compare with.
   matters at long horizons.
 
 ## Corrections
+
+**26 December 2026.** The seasonal rule changed its position on the last day of a month, inside the days on which trading
+signals are frozen. It now waits for the first session after them, like the mean-reversion rule. Its net Sharpe ratio goes
+from 0.21 to 0.14 for gasoline, from -0.33 to -0.24 for heating oil and from -0.22 to -0.15 for the 3-2-1 crack. The
+conclusion is the same: the rule earns nothing reliable. No other result changed.
 
 **25 December 2026.** Two errors in the P&L of the crack spreads are corrected. Roll days counted as zero returns,
 because the futures file has none on those days. And the first session after a day without an EIA price was left out:

@@ -112,7 +112,8 @@ def positions(z: pd.Series, entry: float, frozen: pd.Series) -> pd.Series:
 
 
 def seasonal_positions(spread: pd.Series, frozen: pd.Series, min_years: int = 5) -> pd.Series:
-    """Hold the spread in the direction of its average change in the coming calendar month, estimated from past years."""
+    """Hold the spread in the direction of its average change in the coming calendar month, estimated from past years;
+    no change on frozen days. The last days of a month are frozen, so a change waits for the first session after them."""
     s = spread.dropna()
     month_end = s.resample("ME").last()
     change = month_end.diff()
@@ -124,8 +125,9 @@ def seasonal_positions(spread: pd.Series, frozen: pd.Series, min_years: int = 5)
         sign = np.sign(past.groupby(past.index.month).mean())
         mask = s.index.year == year
         pos[mask] = sign.reindex(s.index[mask].month).fillna(0.0).to_numpy()
-    # the position for month m is set at the close of the last day of month m-1
-    return pos.shift(-1).ffill().fillna(0.0)
+    # the position for month m is wanted at the close of the last day of month m-1
+    wanted = pos.shift(-1).ffill().fillna(0.0)
+    return wanted.where(~frozen.reindex(wanted.index).fillna(False).astype(bool)).ffill().fillna(0.0)
 
 
 def sized(pos: pd.Series, legs: pd.DataFrame, target_vol: float = 0.10) -> pd.Series:

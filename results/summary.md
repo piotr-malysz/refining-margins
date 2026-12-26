@@ -145,10 +145,10 @@
 | gasoline | mean reversion (L=60, k=2, deseasonalized) | 2011-2017 | -0.12 | -0.08 | -0.28 | -1.2% | 9.4% | -31.1% | 49.5% | 3.6 |
 | gasoline | mean reversion (L=60, k=2, deseasonalized) | 2018-2024 | 0.17 | 0.21 | 0.42 | 1.4% | 8.3% | -22.0% | 40.1% | 3.5 |
 | gasoline | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | 0.06 | 0.10 | 0.21 | 0.5% | 8.2% | -34.6% | 44.9% | 3.5 |
-| gasoline | seasonal rule | all | 0.21 | 0.26 | 0.79 | 2.7% | 12.7% | -28.2% | 100.0% | 2.6 |
-| gasoline | seasonal rule | 2011-2017 | -0.08 | -0.04 | -0.22 | -1.1% | 12.9% | -27.7% | 100.0% | 2.1 |
-| gasoline | seasonal rule | 2018-2024 | 0.56 | 0.60 | 1.43 | 6.9% | 12.4% | -21.5% | 100.0% | 3.3 |
-| gasoline | seasonal rule | all, without Mar-May 2020 | 0.32 | 0.37 | 1.20 | 3.8% | 11.6% | -30.5% | 100.0% | 2.7 |
+| gasoline | seasonal rule | all | 0.14 | 0.19 | 0.52 | 1.8% | 12.7% | -33.8% | 100.0% | 2.6 |
+| gasoline | seasonal rule | 2011-2017 | -0.19 | -0.15 | -0.50 | -2.5% | 13.0% | -32.7% | 100.0% | 2.1 |
+| gasoline | seasonal rule | 2018-2024 | 0.53 | 0.58 | 1.33 | 6.6% | 12.5% | -22.5% | 100.0% | 3.3 |
+| gasoline | seasonal rule | all, without Mar-May 2020 | 0.24 | 0.29 | 0.89 | 2.9% | 11.7% | -35.8% | 100.0% | 2.7 |
 | gasoline | mean reversion, walk-forward choice | all | -0.23 | -0.18 | -0.81 | -2.1% | 9.4% | -49.1% | 60.0% | 4.1 |
 | gasoline | mean reversion, walk-forward choice | 2011-2017 | -0.33 | -0.29 | -0.86 | -2.8% | 8.4% | -32.8% | 57.3% | 3.1 |
 | gasoline | mean reversion, walk-forward choice | 2018-2024 | -0.13 | -0.08 | -0.33 | -1.4% | 10.4% | -32.2% | 63.0% | 5.2 |
@@ -161,11 +161,11 @@
 | heating_oil | mean reversion (L=60, k=2, deseasonalized) | 2005-2014 | -0.10 | -0.04 | -0.34 | -0.9% | 9.0% | -38.9% | 48.2% | 3.3 |
 | heating_oil | mean reversion (L=60, k=2, deseasonalized) | 2015-2024 | -0.30 | -0.27 | -0.90 | -4.7% | 15.5% | -43.3% | 48.7% | 3.4 |
 | heating_oil | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | 0.01 | 0.05 | 0.05 | 0.1% | 11.4% | -60.8% | 48.2% | 3.4 |
-| heating_oil | seasonal rule | all | -0.33 | -0.27 | -1.83 | -4.5% | 13.6% | -78.4% | 100.0% | 4.3 |
-| heating_oil | seasonal rule | 1992-2004 | 0.01 | 0.07 | 0.02 | 0.1% | 13.1% | -37.2% | 100.0% | 3.6 |
-| heating_oil | seasonal rule | 2005-2014 | -0.50 | -0.42 | -1.62 | -5.8% | 11.7% | -49.3% | 100.0% | 4.4 |
-| heating_oil | seasonal rule | 2015-2024 | -0.58 | -0.52 | -1.69 | -9.2% | 16.0% | -50.2% | 100.0% | 5.5 |
-| heating_oil | seasonal rule | all, without Mar-May 2020 | -0.37 | -0.31 | -2.05 | -5.0% | 13.5% | -80.9% | 100.0% | 4.4 |
+| heating_oil | seasonal rule | all | -0.24 | -0.17 | -1.31 | -3.2% | 13.3% | -75.4% | 100.0% | 4.4 |
+| heating_oil | seasonal rule | 1992-2004 | 0.10 | 0.17 | 0.36 | 1.4% | 13.0% | -36.8% | 100.0% | 3.6 |
+| heating_oil | seasonal rule | 2005-2014 | -0.53 | -0.45 | -1.72 | -6.1% | 11.5% | -52.3% | 100.0% | 4.4 |
+| heating_oil | seasonal rule | 2015-2024 | -0.40 | -0.34 | -1.16 | -6.1% | 15.4% | -47.4% | 100.0% | 5.5 |
+| heating_oil | seasonal rule | all, without Mar-May 2020 | -0.28 | -0.21 | -1.53 | -3.7% | 13.2% | -78.4% | 100.0% | 4.4 |
 | heating_oil | mean reversion, walk-forward choice | all | -0.28 | -0.24 | -1.46 | -3.6% | 13.0% | -69.8% | 60.0% | 3.8 |
 | heating_oil | mean reversion, walk-forward choice | 1992-2004 | -0.11 | -0.07 | -0.33 | -1.2% | 11.6% | -27.0% | 54.7% | 2.5 |
 | heating_oil | mean reversion, walk-forward choice | 2005-2014 | -0.16 | -0.09 | -0.49 | -1.5% | 9.3% | -39.9% | 63.6% | 4.4 |
@@ -179,10 +179,10 @@
 | 321 | mean reversion (L=60, k=2, deseasonalized) | 2011-2017 | -0.16 | -0.11 | -0.36 | -1.5% | 9.6% | -29.1% | 50.9% | 3.9 |
 | 321 | mean reversion (L=60, k=2, deseasonalized) | 2018-2024 | -0.02 | 0.02 | -0.05 | -0.2% | 10.5% | -33.3% | 44.0% | 3.7 |
 | 321 | mean reversion (L=60, k=2, deseasonalized) | all, without Mar-May 2020 | -0.09 | -0.04 | -0.28 | -0.8% | 9.7% | -38.3% | 47.7% | 3.6 |
-| 321 | seasonal rule | all | -0.22 | -0.16 | -0.80 | -2.8% | 12.5% | -52.8% | 100.0% | 4.1 |
-| 321 | seasonal rule | 2011-2017 | -0.77 | -0.71 | -1.89 | -8.7% | 11.3% | -48.6% | 100.0% | 3.6 |
-| 321 | seasonal rule | 2018-2024 | 0.28 | 0.34 | 0.72 | 3.8% | 13.6% | -27.2% | 100.0% | 4.9 |
-| 321 | seasonal rule | all, without Mar-May 2020 | -0.12 | -0.06 | -0.43 | -1.4% | 11.2% | -49.5% | 100.0% | 4.2 |
+| 321 | seasonal rule | all | -0.15 | -0.09 | -0.52 | -1.9% | 12.6% | -52.2% | 100.0% | 4.1 |
+| 321 | seasonal rule | 2011-2017 | -0.67 | -0.61 | -1.66 | -7.6% | 11.5% | -45.1% | 100.0% | 3.4 |
+| 321 | seasonal rule | 2018-2024 | 0.33 | 0.39 | 0.83 | 4.6% | 13.7% | -32.3% | 100.0% | 4.9 |
+| 321 | seasonal rule | all, without Mar-May 2020 | -0.04 | 0.03 | -0.13 | -0.4% | 11.4% | -47.2% | 100.0% | 4.2 |
 | 321 | mean reversion, walk-forward choice | all | -0.37 | -0.32 | -1.27 | -4.5% | 12.2% | -52.7% | 60.1% | 3.5 |
 | 321 | mean reversion, walk-forward choice | 2011-2017 | -0.40 | -0.36 | -1.01 | -4.8% | 11.8% | -36.3% | 67.3% | 3.0 |
 | 321 | mean reversion, walk-forward choice | 2018-2024 | -0.33 | -0.29 | -0.79 | -4.1% | 12.6% | -35.6% | 52.1% | 4.1 |
@@ -196,13 +196,13 @@
 | Spread | Strategy | alpha/yr | t | beta | long | short | SR long legs | SR short legs |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | gasoline | mean reversion (L=60, k=2, deseasonalized) | 1.1% | 0.41 | -0.05 | 22.6% | 22.4% | 0.41 | -0.25 |
-| gasoline | seasonal rule | 1.3% | 0.38 | 0.07 | 60.2% | 39.8% | 0.63 | -0.36 |
+| gasoline | seasonal rule | 0.4% | 0.12 | 0.07 | 60.2% | 39.7% | 0.59 | -0.43 |
 | gasoline | mean reversion, walk-forward choice | -1.1% | -0.39 | -0.05 | 30.4% | 29.5% | 0.28 | -0.44 |
 | heating_oil | mean reversion (L=60, k=2, deseasonalized) | 1.9% | 1.12 | -0.21 | 20.2% | 27.8% | 0.39 | -0.09 |
-| heating_oil | seasonal rule | -3.1% | -1.40 | -0.18 | 49.1% | 50.9% | 0.07 | -0.36 |
+| heating_oil | seasonal rule | -1.9% | -0.86 | -0.17 | 49.1% | 50.9% | 0.15 | -0.32 |
 | heating_oil | mean reversion, walk-forward choice | -1.8% | -0.90 | -0.25 | 29.0% | 31.0% | 0.03 | -0.27 |
 | 321 | mean reversion (L=60, k=2, deseasonalized) | 1.3% | 0.50 | -0.12 | 23.5% | 24.1% | 0.66 | -0.45 |
-| 321 | seasonal rule | -4.4% | -1.31 | 0.09 | 58.7% | 41.3% | 0.41 | -0.75 |
+| 321 | seasonal rule | -3.5% | -1.02 | 0.09 | 58.7% | 41.3% | 0.46 | -0.70 |
 | 321 | mean reversion, walk-forward choice | -1.7% | -0.53 | -0.14 | 26.5% | 33.6% | 0.26 | -0.55 |
 
 ## Trading: rule grid

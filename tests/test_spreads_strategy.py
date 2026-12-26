@@ -38,6 +38,15 @@ def test_positions_enter_exit_and_freeze():
     assert p == [0, -1, -1, -1, 0, 1, 1, 1, 0, -1]
 
 
+def test_seasonal_positions_wait_for_the_end_of_the_frozen_days():
+    sp = spreads.build(_levels(n=2600))["gasoline"]
+    free, frozen = pd.Series(False, index=sp.index), pd.Series(sp.index.day >= 20, index=sp.index)
+    a, b = st.seasonal_positions(sp, free), st.seasonal_positions(sp, frozen)
+    moves = b.diff().fillna(0) != 0
+    assert moves.sum() > 5 and not (moves & frozen).any()  # no trade on a frozen day
+    assert (a.diff().fillna(0) != 0).sum() > 5 and (a[~frozen] == b[~frozen]).all()  # and the same position after them
+
+
 def test_seasonal_component_uses_past_years_only():
     lv = _levels(n=2600)
     sp = spreads.build(lv)["gasoline"]

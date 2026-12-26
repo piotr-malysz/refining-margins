@@ -20,7 +20,7 @@ ORLEN: out of sample 2014-2025, US Gulf Coast cracks, USD/bbl. Cracks: daily NYM
 | ORLEN excess return over MSCI Poland in the first 6 trading days, per USD/bbl of nowcast surprise | +0.39 % (t = 5.6), 2011-2025 |
 | Long 3-2-1 crack, 2011-2024 | about $14/bbl a year, Sharpe 0.78, 91 % of it roll yield |
 | Heating oil crack z-score mean reversion, net Sharpe: 1992-2004 / the two decades after | 0.53 (t = 1.8) / -0.10 and -0.30 |
-| Seasonal rule, net Sharpe: gasoline / heating oil / 3-2-1 crack | 0.21 (t = 0.8) / -0.33 / -0.22 |
+| Seasonal rule, net Sharpe: gasoline / heating oil / 3-2-1 crack | 0.14 (t = 0.5) / -0.24 / -0.15 |
 | Spread models forecasting WTI at 1-24 months, against no change | mean squared error 2-30 % higher |
 
 Cracks are slow, regime-dependent margins: half-lives of 3 to 6 months since 2005, and the WTI-based 3-2-1 looks
