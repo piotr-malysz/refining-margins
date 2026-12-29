@@ -68,3 +68,16 @@ def test_pnl_timing_and_sizing():
     assert sized.iloc[2] == sized.iloc[1]
     costly = st.pnl(pos, legs, cost_bp=10.0, target_vol=None)
     assert costly.net.sum() < out.net.sum()
+
+
+def test_yearly_choice_carries_the_position_over_new_year():
+    sp = spreads.build(_levels(n=2600))["gasoline"]
+    rng = np.random.default_rng(3)
+    legs = pd.DataFrame({"ret": 0.01 * rng.standard_normal(len(sp)), "gross": 2.0, "sd": 0.01}, index=sp.index)
+    frozen, seasonal = pd.Series(False, index=sp.index), pd.Series(0.0, index=sp.index)
+    out, chosen = st.walk_forward(sp, frozen, legs, seasonal, cost_bp=2.0, train_years=2)
+    first = np.flatnonzero(np.diff(out.index.year)) + 1  # the first session of every later year
+    before = out.pos.to_numpy()[first - 1]
+    np.testing.assert_allclose(out.gross.to_numpy()[first], before * legs.ret.reindex(out.index).to_numpy()[first])
+    np.testing.assert_allclose(out.turnover.to_numpy()[first], np.abs(out.pos.to_numpy()[first] - before))
+    assert chosen.rule.nunique() > 1 and (out.turnover.to_numpy()[first] > 0).any()  # some years do change the position

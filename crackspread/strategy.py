@@ -172,7 +172,10 @@ def summary(r: pd.Series, pos: pd.Series | None = None) -> dict:
 
 
 def walk_forward(spread: pd.Series, frozen: pd.Series, legs: pd.DataFrame, seasonal: pd.Series, cost_bp: float, grid=GRID, train_years: int = 5, start_year: int | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Each January pick the rule with the best net Sharpe over the previous ``train_years`` years, trade it for a year."""
+    """Each January pick the rule with the best net Sharpe over the previous ``train_years`` years, trade it for a year.
+
+    The positions of the chosen rules are joined first and the result is counted once: the first session of a year earns
+    on what was held at the end of December, and moving to the position of the new rule costs a trade."""
     runs = {rule: pnl(positions(zscore(spread, rule, seasonal), rule.entry, frozen), legs, cost_bp) for rule in grid}
     years = sorted(set(legs.index.year))
     first = start_year or years[0] + train_years
@@ -183,10 +186,10 @@ def walk_forward(spread: pd.Series, frozen: pd.Series, legs: pd.DataFrame, seaso
         train = {rule: run.net[(run.index.year >= y - train_years) & (run.index.year < y)] for rule, run in runs.items()}
         scores = {rule: (x.mean() / x.std() if x.std() > 0 else -np.inf) for rule, x in train.items()}
         best = max(scores, key=scores.get)
-        part = runs[best][runs[best].index.year == y]
-        pieces.append(part)
+        pieces.append(runs[best].pos[runs[best].index.year == y])
         chosen.append({"year": y, "rule": best.name, "train_sharpe": scores[best] * np.sqrt(ANN)})
-    return pd.concat(pieces), pd.DataFrame(chosen)
+    pos = pd.concat(pieces)
+    return pnl(pos, legs.loc[pos.index], cost_bp, target_vol=None), pd.DataFrame(chosen)
 
 
 def grid_table(spread: pd.Series, frozen: pd.Series, legs: pd.DataFrame, seasonal: pd.Series, cost_bp: float, start: str, grid=GRID) -> pd.DataFrame:

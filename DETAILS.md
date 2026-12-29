@@ -366,7 +366,7 @@ the biggest risk of the position, because a flattening of the product curves rem
 
 - **The rule grid.** Across all 24 rules the median net Sharpe ratio is 0.10 for gasoline, -0.10 for heating oil
   and -0.03 for the 3-2-1. No rule reaches more than 0.41.
-- **Walk-forward choice is worse than a fixed rule.** Its net Sharpe ratio is -0.23, -0.28 and -0.37. The best
+- **Walk-forward choice is worse than a fixed rule.** Its net Sharpe ratio is -0.22, -0.28 and -0.36. The best
   rule of the last five years is noise about the next one.
 - **Not the 2020 crash.** Dropping March-May 2020 changes nothing.
 - **Costs.** At zero cost the main rule's Sharpe ratio is 0.05 (gasoline), 0.07 (heating oil) and -0.04 (3-2-1).
@@ -454,6 +454,12 @@ Simon (1999) and Mitchell (2010) are the benchmarks to compare with.
   matters at long horizons.
 
 ## Corrections
+
+**29 December 2026.** In the walk-forward version of the mean-reversion rule, every year was counted with the December
+position of its own rule, even when another rule had been traded in that December. The position is now carried over New
+Year, and a change to the new rule's position costs a trade. This changes 25 January sessions. The net Sharpe ratio goes
+from -0.23 to -0.22 for gasoline and from -0.37 to -0.36 for the 3-2-1 crack, and stays at -0.28 for heating oil. The
+conclusion is the same, and no other result changed.
 
 **26 December 2026.** The seasonal rule changed its position on the last day of a month, inside the days on which trading
 signals are frozen. It now waits for the first session after them, like the mean-reversion rule. Its net Sharpe ratio goes

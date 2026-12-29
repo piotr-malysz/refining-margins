@@ -149,10 +149,10 @@
 | gasoline | seasonal rule | 2011-2017 | -0.19 | -0.15 | -0.50 | -2.5% | 13.0% | -32.7% | 100.0% | 2.1 |
 | gasoline | seasonal rule | 2018-2024 | 0.53 | 0.58 | 1.33 | 6.6% | 12.5% | -22.5% | 100.0% | 3.3 |
 | gasoline | seasonal rule | all, without Mar-May 2020 | 0.24 | 0.29 | 0.89 | 2.9% | 11.7% | -35.8% | 100.0% | 2.7 |
-| gasoline | mean reversion, walk-forward choice | all | -0.23 | -0.18 | -0.81 | -2.1% | 9.4% | -49.1% | 60.0% | 4.1 |
-| gasoline | mean reversion, walk-forward choice | 2011-2017 | -0.33 | -0.29 | -0.86 | -2.8% | 8.4% | -32.8% | 57.3% | 3.1 |
-| gasoline | mean reversion, walk-forward choice | 2018-2024 | -0.13 | -0.08 | -0.33 | -1.4% | 10.4% | -32.2% | 63.0% | 5.2 |
-| gasoline | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.19 | -0.14 | -0.69 | -1.7% | 8.9% | -47.3% | 60.1% | 4.1 |
+| gasoline | mean reversion, walk-forward choice | all | -0.22 | -0.17 | -0.80 | -2.1% | 9.4% | -48.9% | 60.0% | 4.1 |
+| gasoline | mean reversion, walk-forward choice | 2011-2017 | -0.33 | -0.29 | -0.86 | -2.8% | 8.5% | -32.8% | 57.3% | 3.1 |
+| gasoline | mean reversion, walk-forward choice | 2018-2024 | -0.13 | -0.07 | -0.31 | -1.3% | 10.4% | -32.0% | 63.0% | 5.2 |
+| gasoline | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.19 | -0.14 | -0.68 | -1.7% | 8.9% | -47.1% | 60.1% | 4.1 |
 | gasoline | buy and hold the spread | all | 0.74 | 0.74 | 2.75 | 20.5% | 27.9% | -15.7% |  |  |
 | gasoline | buy and hold the spread | 2011-2017 | 0.84 | 0.84 | 2.21 | 22.5% | 26.9% | -10.8% |  |  |
 | gasoline | buy and hold the spread | 2018-2024 | 0.63 | 0.63 | 1.67 | 18.4% | 28.9% | -15.1% |  |  |
@@ -166,11 +166,11 @@
 | heating_oil | seasonal rule | 2005-2014 | -0.53 | -0.45 | -1.72 | -6.1% | 11.5% | -52.3% | 100.0% | 4.4 |
 | heating_oil | seasonal rule | 2015-2024 | -0.40 | -0.34 | -1.16 | -6.1% | 15.4% | -47.4% | 100.0% | 5.5 |
 | heating_oil | seasonal rule | all, without Mar-May 2020 | -0.28 | -0.21 | -1.53 | -3.7% | 13.2% | -78.4% | 100.0% | 4.4 |
-| heating_oil | mean reversion, walk-forward choice | all | -0.28 | -0.24 | -1.46 | -3.6% | 13.0% | -69.8% | 60.0% | 3.8 |
+| heating_oil | mean reversion, walk-forward choice | all | -0.28 | -0.23 | -1.46 | -3.6% | 13.0% | -69.9% | 60.0% | 3.8 |
 | heating_oil | mean reversion, walk-forward choice | 1992-2004 | -0.11 | -0.07 | -0.33 | -1.2% | 11.6% | -27.0% | 54.7% | 2.5 |
-| heating_oil | mean reversion, walk-forward choice | 2005-2014 | -0.16 | -0.09 | -0.49 | -1.5% | 9.3% | -39.9% | 63.6% | 4.4 |
+| heating_oil | mean reversion, walk-forward choice | 2005-2014 | -0.16 | -0.08 | -0.48 | -1.4% | 9.3% | -39.8% | 63.6% | 4.4 |
 | heating_oil | mean reversion, walk-forward choice | 2015-2024 | -0.51 | -0.47 | -1.47 | -8.7% | 17.1% | -49.0% | 62.3% | 4.6 |
-| heating_oil | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.30 | -0.25 | -1.52 | -3.8% | 12.9% | -71.0% | 59.7% | 3.8 |
+| heating_oil | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.29 | -0.25 | -1.52 | -3.8% | 12.9% | -71.0% | 59.7% | 3.8 |
 | heating_oil | buy and hold the spread | all | 0.29 | 0.29 | 1.60 | 7.7% | 26.6% | -23.7% |  |  |
 | heating_oil | buy and hold the spread | 1992-2004 | 0.16 | 0.16 | 0.53 | 3.7% | 23.6% | -26.4% |  |  |
 | heating_oil | buy and hold the spread | 2005-2014 | 0.11 | 0.11 | 0.36 | 2.2% | 19.7% | -29.9% |  |  |
@@ -183,10 +183,10 @@
 | 321 | seasonal rule | 2011-2017 | -0.67 | -0.61 | -1.66 | -7.6% | 11.5% | -45.1% | 100.0% | 3.4 |
 | 321 | seasonal rule | 2018-2024 | 0.33 | 0.39 | 0.83 | 4.6% | 13.7% | -32.3% | 100.0% | 4.9 |
 | 321 | seasonal rule | all, without Mar-May 2020 | -0.04 | 0.03 | -0.13 | -0.4% | 11.4% | -47.2% | 100.0% | 4.2 |
-| 321 | mean reversion, walk-forward choice | all | -0.37 | -0.32 | -1.27 | -4.5% | 12.2% | -52.7% | 60.1% | 3.5 |
+| 321 | mean reversion, walk-forward choice | all | -0.36 | -0.32 | -1.27 | -4.4% | 12.2% | -52.6% | 60.1% | 3.5 |
 | 321 | mean reversion, walk-forward choice | 2011-2017 | -0.40 | -0.36 | -1.01 | -4.8% | 11.8% | -36.3% | 67.3% | 3.0 |
-| 321 | mean reversion, walk-forward choice | 2018-2024 | -0.33 | -0.29 | -0.79 | -4.1% | 12.6% | -35.6% | 52.1% | 4.1 |
-| 321 | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.36 | -0.31 | -1.21 | -4.1% | 11.4% | -52.4% | 60.2% | 3.6 |
+| 321 | mean reversion, walk-forward choice | 2018-2024 | -0.32 | -0.28 | -0.78 | -4.1% | 12.6% | -35.5% | 52.1% | 4.1 |
+| 321 | mean reversion, walk-forward choice | all, without Mar-May 2020 | -0.36 | -0.31 | -1.20 | -4.1% | 11.4% | -52.2% | 60.2% | 3.6 |
 | 321 | buy and hold the spread | all | 0.78 | 0.78 | 2.90 | 18.9% | 24.2% | -12.8% |  |  |
 | 321 | buy and hold the spread | 2011-2017 | 0.87 | 0.87 | 2.32 | 18.9% | 21.7% | -11.7% |  |  |
 | 321 | buy and hold the spread | 2018-2024 | 0.71 | 0.71 | 1.82 | 19.0% | 26.7% | -11.6% |  |  |
@@ -197,13 +197,13 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | gasoline | mean reversion (L=60, k=2, deseasonalized) | 1.1% | 0.41 | -0.05 | 22.6% | 22.4% | 0.41 | -0.25 |
 | gasoline | seasonal rule | 0.4% | 0.12 | 0.07 | 60.2% | 39.7% | 0.59 | -0.43 |
-| gasoline | mean reversion, walk-forward choice | -1.1% | -0.39 | -0.05 | 30.4% | 29.5% | 0.28 | -0.44 |
+| gasoline | mean reversion, walk-forward choice | -1.0% | -0.38 | -0.05 | 30.4% | 29.5% | 0.27 | -0.43 |
 | heating_oil | mean reversion (L=60, k=2, deseasonalized) | 1.9% | 1.12 | -0.21 | 20.2% | 27.8% | 0.39 | -0.09 |
 | heating_oil | seasonal rule | -1.9% | -0.86 | -0.17 | 49.1% | 50.9% | 0.15 | -0.32 |
-| heating_oil | mean reversion, walk-forward choice | -1.8% | -0.90 | -0.25 | 29.0% | 31.0% | 0.03 | -0.27 |
+| heating_oil | mean reversion, walk-forward choice | -1.8% | -0.89 | -0.25 | 29.0% | 31.0% | 0.03 | -0.27 |
 | 321 | mean reversion (L=60, k=2, deseasonalized) | 1.3% | 0.50 | -0.12 | 23.5% | 24.1% | 0.66 | -0.45 |
 | 321 | seasonal rule | -3.5% | -1.02 | 0.09 | 58.7% | 41.3% | 0.46 | -0.70 |
-| 321 | mean reversion, walk-forward choice | -1.7% | -0.53 | -0.14 | 26.5% | 33.6% | 0.26 | -0.55 |
+| 321 | mean reversion, walk-forward choice | -1.7% | -0.52 | -0.14 | 26.5% | 33.6% | 0.26 | -0.55 |
 
 ## Trading: rule grid
 
